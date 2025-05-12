@@ -1,16 +1,23 @@
 package com.vnu.trak_in.administration.usecase.addadministrator;
 
 import com.vnu.trak_in.administration.service.UserFactory;
+import com.vnu.trak_in.user.entity.Administrator;
 import com.vnu.trak_in.user.entity.User;
+import com.vnu.trak_in.user.repository.AdministratorRepository;
 import com.vnu.trak_in.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 @Service("add_administrator")
 final public class Handler {
     private final UserRepository userRepository;
+    private final AdministratorRepository administratorRepository;
+    private final UserFactory userFactory;
 
-    public Handler (UserRepository userRepository) {
+
+    public Handler (UserRepository userRepository, AdministratorRepository administratorRepository, UserFactory userFactory) {
         this.userRepository = userRepository;
+        this.administratorRepository = administratorRepository;
+        this.userFactory = userFactory;
     }
 
     public void handle(Command command) throws RuntimeException {
@@ -23,7 +30,7 @@ final public class Handler {
             throw new RuntimeException(String.format("User with identification number %d already exists", command.identificationNumber()));
         }
 
-        user = UserFactory.makeAdministrator(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password());
-        this.userRepository.save(user);
+        Administrator administrator = this.userFactory.makeAdministrator(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password());
+        this.administratorRepository.save(administrator);
     }
 }

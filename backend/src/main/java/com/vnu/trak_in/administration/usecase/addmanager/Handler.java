@@ -9,9 +9,11 @@ import org.springframework.stereotype.Service;
 @Service("add_manager")
 public class Handler {
     private final UserRepository repository;
+    private final UserFactory userFactory;
 
-    public Handler(UserRepository repository) {
+    public Handler(UserRepository repository, UserFactory userFactory) {
         this.repository = repository;
+        this.userFactory = userFactory;
     }
 
     public void handle(Command command) {
@@ -23,7 +25,7 @@ public class Handler {
             throw new DuplicateEntityException(String.format("User with identification number %d already exists", command.identificationNumber()));
         }
 
-        User manager = UserFactory.makeManager(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password(), command.hostAgency());
+        User manager = this.userFactory.makeManager(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password(), command.hostAgency());
         this.repository.save(manager);
     }
 }

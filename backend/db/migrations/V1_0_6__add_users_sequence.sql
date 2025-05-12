@@ -1,0 +1,1 @@
+CREATE SEQUENCE users_sequence START 1;

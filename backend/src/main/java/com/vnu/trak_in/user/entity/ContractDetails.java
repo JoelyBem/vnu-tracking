@@ -27,12 +27,12 @@ public class ContractDetails {
     private String placeOfHomeLeave;
 
     @ManyToOne
-    private User manager;
+    private Manager manager;
 
     public ContractDetails() {
     }
 
-    public ContractDetails(String regionalUnit, LocalDate eodDate, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, User manager) {
+    public ContractDetails(String regionalUnit, LocalDate eodDate, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);
@@ -47,10 +47,7 @@ public class ContractDetails {
         this.eodAtDutyStation = eodAtDutyStation;
         this.hostAgency = hostAgency;
         this.placeOfHomeLeave = placeOfHomeLeave;
-        if (!Objects.equals(manager.getAuthority(), Role.MANAGER.name)) {
-            throw new ManagerNotValidException("Manager not valid.");
-        }
-        if (!Objects.equals(manager.getContract().getHostAgency(), this.hostAgency)) {
+        if (!Objects.equals(manager.getHostAgency(), this.hostAgency)) {
             throw new ManagerNotValidException("Manager and user should have the same host agency.");
         }
         this.manager = manager;
