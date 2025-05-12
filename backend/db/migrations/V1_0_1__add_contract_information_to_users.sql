@@ -1,0 +1,6 @@
+ALTER TABLE users ADD COLUMN regional_unit VARCHAR(255) NULL;
+ALTER TABLE users ADD COLUMN eod_date DATE NULL;
+ALTER TABLE users ADD COLUMN duty_station VARCHAR(255) NULL;
+ALTER TABLE users ADD COLUMN eod_at_duty_station DATE NULL;
+ALTER TABLE users ADD COLUMN host_agency VARCHAR(255) NULL;
+ALTER TABLE users ADD COLUMN place_of_home_leave VARCHAR(255) NULL;

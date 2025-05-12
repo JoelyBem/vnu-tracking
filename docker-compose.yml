@@ -1,0 +1,36 @@
+services:
+  cli:
+    build:
+      context: .
+      dockerfile: docker/java/Dockerfile
+      target: cli
+    volumes:
+      - ./backend:/app
+      - ./backend/.m2:/home/app-user/.m2
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/java/Dockerfile
+      target: web
+    ports:
+      - "80:8080"
+    volumes:
+      - ./backend:/app
+      - ./backend/.m2:/home/app-user/.m2
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16.0-alpine
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    ports:
+      - 54320:5432
+    environment:
+      POSTGRES_USER: trackin
+      POSTGRES_DB: trackin
+      POSTGRES_PASSWORD: trackin
+
+volumes:
+  postgres:

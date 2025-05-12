@@ -1,0 +1,126 @@
+package com.vnu.trak_in.administration.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * TODO: add specialized serializer/deserializer for date in order to have custom message
+ */
+public class CreateVoluntaryDTO {
+    @NotEmpty(message = "First name should not be empty.")
+    private final String firstName;
+
+    @NotEmpty(message = "Last name should not be empty.")
+    private final String lastName;
+
+    @NotEmpty(message = "Username should not be empty.")
+    private final String userName;
+
+    @Positive(message = "Identification number should be positive.")
+    @NotNull(message = "Identification number should be specified.")
+    private final Integer identificationNumber;
+
+    @NotEmpty(message = "Password should not be empty.")
+    private final String password;
+
+    @NotEmpty(message = "Regional unit should not be empty.")
+    private final String regionalUnit;
+
+    @JsonSerialize(using = LocalDateSerializer.class)
+    @JsonDeserialize(using = LocalDateDeserializer.class)
+    private final LocalDate eodDate;
+
+    @NotEmpty(message = "Duty station should not be empty.")
+    private final String dutyStation;
+
+    @NotEmpty(message = "EOD at duty station should not be empty.")
+    private final String eodAtDutyStation;
+
+    @NotEmpty(message = "Host agency should not be empty.")
+    private final String hostAgency;
+
+    @NotEmpty(message = "Place of home leave should not be empty.")
+    private final String placeOfHomeLeave;
+
+    @NotNull(message = "Voluntary should have a manager.")
+    private final Integer managerId;
+
+    private final DateTimeFormatter dateFormatter;
+
+    public CreateVoluntaryDTO(String firstName, String lastName, String userName, Integer identificationNumber,
+                              String password, String regionalUnit, LocalDate eodDate, String dutyStation,
+                              String eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Integer managerId) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.userName = userName;
+        this.identificationNumber = identificationNumber;
+        this.password = password;
+        this.regionalUnit = regionalUnit;
+        this.dutyStation = dutyStation;
+        this.hostAgency = hostAgency;
+        this.placeOfHomeLeave = placeOfHomeLeave;
+        this.eodDate = eodDate;
+        this.eodAtDutyStation = eodAtDutyStation;
+        this.managerId = managerId;
+
+        this.dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public Integer getIdentificationNumber() {
+        return identificationNumber;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getRegionalUnit() {
+        return regionalUnit;
+    }
+
+    public LocalDate getEodDate() {
+        return this.eodDate;
+    }
+
+    public String getDutyStation() {
+        return dutyStation;
+    }
+
+    public LocalDate getEodAtDutyStation() {
+        return LocalDate.parse(this.eodAtDutyStation, this.dateFormatter);
+    }
+
+    public String getHostAgency() {
+        return hostAgency;
+    }
+
+    public String getPlaceOfHomeLeave() {
+        return placeOfHomeLeave;
+    }
+
+    public Integer getManagerId() {
+        return managerId;
+    }
+}
+
+
