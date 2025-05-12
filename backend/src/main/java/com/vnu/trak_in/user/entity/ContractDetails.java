@@ -1,6 +1,6 @@
 package com.vnu.trak_in.user.entity;
 
-import com.vnu.trak_in.Exception.ManagerNotValidException;
+import com.vnu.trak_in.exception.ManagerNotValidException;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;

@@ -1,6 +1,6 @@
 package com.vnu.trak_in.administration.usecase.addmanager;
 
-import com.vnu.trak_in.Exception.DuplicateEntityException;
+import com.vnu.trak_in.exception.DuplicateEntityException;
 import com.vnu.trak_in.administration.service.UserFactory;
 import com.vnu.trak_in.user.entity.User;
 import com.vnu.trak_in.user.repository.UserRepository;

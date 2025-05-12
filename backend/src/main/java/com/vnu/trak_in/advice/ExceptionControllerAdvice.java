@@ -1,7 +1,7 @@
 package com.vnu.trak_in.advice;
 
-import com.vnu.trak_in.Exception.DuplicateEntityException;
-import com.vnu.trak_in.Exception.EntityNotFoundException;
+import com.vnu.trak_in.exception.DuplicateEntityException;
+import com.vnu.trak_in.exception.EntityNotFoundException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.ObjectError;
