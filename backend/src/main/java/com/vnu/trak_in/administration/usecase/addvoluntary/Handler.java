@@ -41,7 +41,7 @@ public class Handler {
         Manager manager = this.managerRepository.findById(command.managerId()).orElseThrow(() -> new EntityNotFoundException("Manager not found."));
 
         Voluntary voluntary = this.userFactory.makeVoluntary(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(),
-                command.password(), command.regionalUnit(), command.eodDate(), command.dutyStation(), command.eodAtDutyStation(),
+                command.password(), command.regionalUnit(), command.eodDate(), command.contractDuration(), command.dutyStation(), command.eodAtDutyStation(),
                 command.hostAgency(), command.placeOfHomeLeave(), manager);
 
         this.voluntaryRepository.save(voluntary);

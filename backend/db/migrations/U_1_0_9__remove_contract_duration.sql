@@ -1,0 +1,1 @@
+ALTER TABLE voluntaries DROP COLUMN contract_duration;

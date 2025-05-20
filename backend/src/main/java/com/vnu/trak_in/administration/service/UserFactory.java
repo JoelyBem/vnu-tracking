@@ -19,14 +19,14 @@ public class UserFactory {
         return new Administrator(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, identificationNumber, password);
     }
 
-    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
+    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);
         Objects.requireNonNull(eodAtDutyStation);
         Objects.requireNonNull(hostAgency);
         Objects.requireNonNull(placeOfHomeLeave);
-        ContractDetails details = new ContractDetails(regionalUnit, eodDate, dutyStation, eodAtDutyStation, hostAgency, placeOfHomeLeave, manager);
+        ContractDetails details = new ContractDetails(regionalUnit, eodDate, contractDuration, dutyStation, eodAtDutyStation, hostAgency, placeOfHomeLeave, manager);
         return new Voluntary(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, identificationNumber, password, details);
     }
 

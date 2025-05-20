@@ -38,6 +38,10 @@ public class CreateVoluntaryDTO {
     @JsonDeserialize(using = LocalDateDeserializer.class)
     private final LocalDate eodDate;
 
+    @Positive(message = "Contract duration (express in month) should be positive.")
+    @NotNull(message = "Contract duration (express in month) should be specified.")
+    private final Integer contractDuration;
+
     @NotEmpty(message = "Duty station should not be empty.")
     private final String dutyStation;
 
@@ -56,7 +60,7 @@ public class CreateVoluntaryDTO {
     private final DateTimeFormatter dateFormatter;
 
     public CreateVoluntaryDTO(String firstName, String lastName, String userName, Integer identificationNumber,
-                              String password, String regionalUnit, LocalDate eodDate, String dutyStation,
+                              String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation,
                               String eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Integer managerId) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -68,6 +72,7 @@ public class CreateVoluntaryDTO {
         this.hostAgency = hostAgency;
         this.placeOfHomeLeave = placeOfHomeLeave;
         this.eodDate = eodDate;
+        this.contractDuration = contractDuration;
         this.eodAtDutyStation = eodAtDutyStation;
         this.managerId = managerId;
 
@@ -120,6 +125,10 @@ public class CreateVoluntaryDTO {
 
     public Integer getManagerId() {
         return managerId;
+    }
+
+    public Integer getContractDuration() {
+        return this.contractDuration;
     }
 }
 

@@ -9,6 +9,7 @@ import java.time.LocalDate;
 public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
     private String regionalUnit;
     private LocalDate eodDate;
+    private Integer contractDuration;
     private String dutyStation;
     private LocalDate eodAtDutyStation;
     private String hostAgency;
@@ -51,6 +52,11 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
         return this;
     }
 
+    public VoluntaryBuilder withContractDuration(Integer contractDuration) {
+        this.contractDuration = contractDuration;
+        return this;
+    }
+
     @Override
     public Voluntary build() {
         String hostAgency = this.hostAgency != null ? this.hostAgency : this.faker.company().name();
@@ -62,6 +68,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
                 this.password != null ? this.password : this.faker.internet().password(),
                 new ContractDetails(this.regionalUnit != null ? this.regionalUnit : this.faker.address().cityName(),
                         eodDate != null ? eodDate : LocalDate.now(),
+                        contractDuration != null ? contractDuration : this.faker.number().numberBetween(1, 48),
                         dutyStation != null ? dutyStation : this.faker.address().city(),
                         eodAtDutyStation != null ? eodAtDutyStation : LocalDate.now(),
                         hostAgency,

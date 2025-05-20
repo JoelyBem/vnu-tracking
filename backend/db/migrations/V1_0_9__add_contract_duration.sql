@@ -1,0 +1,1 @@
+ALTER TABLE voluntaries ADD COLUMN contract_duration INTEGER NOT NULL;
