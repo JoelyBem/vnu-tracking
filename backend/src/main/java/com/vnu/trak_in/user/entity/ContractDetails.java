@@ -1,5 +1,6 @@
 package com.vnu.trak_in.user.entity;
 
+import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.exception.ManagerNotValidException;
 import jakarta.persistence.*;
 
@@ -27,6 +28,7 @@ public class ContractDetails {
     private String placeOfHomeLeave;
 
     @ManyToOne
+    @JoinColumn(name = "manager_id")
     private Manager manager;
 
     public ContractDetails() {
@@ -40,6 +42,10 @@ public class ContractDetails {
         Objects.requireNonNull(hostAgency);
         Objects.requireNonNull(placeOfHomeLeave);
         Objects.requireNonNull(manager);
+
+        if (eodDate.isAfter(LocalDate.now())) {
+            throw new DomainException("EOD Date should be before today.");
+        }
 
         this.regionalUnit = regionalUnit;
         this.eodDate = eodDate;
@@ -60,5 +66,9 @@ public class ContractDetails {
 
     public String getHostAgency() {
         return this.hostAgency;
+    }
+
+    public LocalDate getEodDate() {
+        return this.eodDate;
     }
 }

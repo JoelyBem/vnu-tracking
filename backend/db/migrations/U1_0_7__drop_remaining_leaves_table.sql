@@ -1,0 +1,1 @@
+DROP TABLE remaining_leaves;

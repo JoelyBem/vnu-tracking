@@ -1,0 +1,62 @@
+package com.vnu.trak_in.leave.usecase;
+
+import com.github.javafaker.Faker;
+import com.vnu.trak_in.builder.ManagerBuilder;
+import com.vnu.trak_in.builder.VoluntaryBuilder;
+import com.vnu.trak_in.exception.EntityNotFoundException;
+import com.vnu.trak_in.leave.entity.LeaveType;
+import com.vnu.trak_in.leave.usecase.initvoluntaryleave.Command;
+import com.vnu.trak_in.leave.usecase.initvoluntaryleave.Handler;
+import com.vnu.trak_in.user.entity.Manager;
+import com.vnu.trak_in.user.entity.Voluntary;
+import com.vnu.trak_in.user.repository.ManagerRepository;
+import com.vnu.trak_in.user.repository.VoluntaryRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+public class InitLeaveHandlerTest {
+    @Autowired
+    private Handler handler;
+
+    private final Faker faker = new Faker();
+
+    @Autowired
+    private VoluntaryRepository voluntaryRepository;
+
+    @Autowired
+    private ManagerRepository managerRepository;
+
+    @Test
+    public void givenNotExistentVoluntary_whenHandling_thenThrowException() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            this.handler.handle(new Command(15));
+        });
+    }
+
+    @Test
+    public void givenVoluntary_whenHandling_thenRemainingLeaveBuilt() {
+        Integer identificationNumber = this.faker.number().randomDigit();
+        String hostAgency = "UNICEF";
+        Manager manager = ManagerBuilder.getInstance().withHostAgency(hostAgency).build();
+        this.managerRepository.save(manager);
+        Voluntary voluntary = VoluntaryBuilder.instance()
+                .withManager(manager)
+                .withHostAgency(hostAgency)
+                .withIdentificationNumber(identificationNumber)
+                .build();
+        this.voluntaryRepository.save(voluntary);
+
+        this.handler.handle(new Command(identificationNumber));
+
+        voluntary = this.voluntaryRepository.findByIdentificationNumber(identificationNumber).orElseThrow();
+
+        assertTrue(voluntary.findRemainingLeave(LeaveType.ANNUAL_LEAVE).isPresent());
+    }
+}

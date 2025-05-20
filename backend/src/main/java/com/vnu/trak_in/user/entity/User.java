@@ -6,28 +6,28 @@ import jakarta.persistence.*;
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class User {
     @Id
-    private Integer id;
+    protected Integer id;
 
     @Column(nullable = false)
-    private String firstName;
+    protected String firstName;
 
     @Column(nullable = false)
-    private String lastName;
+    protected String lastName;
 
     @Column(unique = true, nullable = false)
-    private String username;
+    protected String username;
 
     @Column(unique = true, nullable = false)
-    private Integer identificationNumber;
+    protected Integer identificationNumber;
 
     @Column(nullable = false)
-    private String password;
+    protected String password;
 
     @Column(nullable = false)
-    private boolean enabled;
+    protected boolean enabled;
 
     @Column(nullable = false)
-    private String authority;
+    protected String authority;
 
     public User() { }
 
@@ -39,6 +39,7 @@ public abstract class User {
         this.identificationNumber = identificationNumber;
         this.password = password;
         this.authority = role.name;
+        this.enabled = true;
     }
 
     public String getAuthority() {
