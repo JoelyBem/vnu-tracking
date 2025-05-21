@@ -12,4 +12,8 @@ public class DayOff {
     public final static Float MAX_ADVANCE_ON_LEAVE = 10.0F;
 
     public final static Float EDUCATIONAL_LEAVE_FOR_TWELVE_MONTHS = 10.0F;
+
+    public final static Float NON_CERTIFIED_SICK_LEAVES = 7F;
+
+    public final static Float CERTIFIED_SICK_LEAVE = 30F;
 }

@@ -1,5 +1,7 @@
 package com.vnu.trak_in.leave.entity;
 
+import com.vnu.trak_in.leave.DayOff;
+import com.vnu.trak_in.leave.service.SickLeaveCalculator;
 import com.vnu.trak_in.user.entity.Voluntary;
 import jakarta.persistence.*;
 
@@ -38,6 +40,14 @@ public class RemainingLeave {
 
     public static RemainingLeave educational(Voluntary voluntary, Float remainingDays) {
         return new RemainingLeave(voluntary, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
+    }
+
+    public static RemainingLeave nonCertifiedSick(Voluntary voluntary) {
+        return new RemainingLeave(voluntary, LeaveType.NON_CERTIFIED_SICK_LEAVE, DayOff.NON_CERTIFIED_SICK_LEAVES);
+    }
+
+    public static RemainingLeave certifiedSick(Voluntary voluntary) {
+        return new RemainingLeave(voluntary, LeaveType.CERTIFIED_SICK_LEAVE, SickLeaveCalculator.remainingDaysForCertifiedForAGivenDuration(voluntary.getContract().getContractDuration()));
     }
 
     public Float getRemainingDays() {

@@ -2,7 +2,9 @@ package com.vnu.trak_in.leave.entity;
 
 public enum LeaveType {
     ANNUAL_LEAVE("ANL", false),
-    EDUCATIONAL_LEAVE("EDU", false);
+    EDUCATIONAL_LEAVE("EDU", false),
+    NON_CERTIFIED_SICK_LEAVE("NC_SL", false),
+    CERTIFIED_SICK_LEAVE("C_SL", true);
 
     private final String code;
     private final Boolean needCertificate;
