@@ -21,6 +21,7 @@ public class Handler {
         Voluntary voluntary = this.voluntaryRepository.findByIdentificationNumber(command.getIdentificationNumber()).orElseThrow(() -> new EntityNotFoundException("Voluntary not found."));
         this.initAnnualLeave(voluntary);
         this.initEducationalLeave(voluntary);
+        this.initEducationalSickLeaves(voluntary);
 
         this.voluntaryRepository.save(voluntary);
     }
@@ -33,5 +34,12 @@ public class Handler {
     private void initEducationalLeave(Voluntary voluntary) {
         RemainingLeave educational = this.leaveFactory.makeRemainingEducationalLeave(voluntary);
         voluntary.addRemainingLeave(educational);
+    }
+
+    private void initEducationalSickLeaves(Voluntary voluntary) {
+        RemainingLeave nCSL = RemainingLeave.nonCertifiedSick(voluntary);
+        RemainingLeave cSL = RemainingLeave.certifiedSick(voluntary);
+        voluntary.addRemainingLeave(nCSL);
+        voluntary.addRemainingLeave(cSL);
     }
 }

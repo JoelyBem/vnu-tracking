@@ -10,6 +10,12 @@ public class ScheduledJobs {
         this.allocateMonthlyLeaveHandler = allocateMonthlyLeaveHandler;
     }
 
+    /**
+     * Handler called here only consider that it is run once per month
+     * as it is called refreshMonthlyLeaves.
+     * If we need to run this command every day (i.e consider day for day update for leaves)
+     * then we need to update the handler.
+     */
     @Scheduled(cron = "0 0 0 1 * *")
     public void runJobs() {
         this.allocateMonthlyLeaveHandler.handle();

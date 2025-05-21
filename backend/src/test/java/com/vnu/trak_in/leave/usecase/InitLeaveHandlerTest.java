@@ -61,5 +61,7 @@ public class InitLeaveHandlerTest {
 
         assertTrue(voluntary.findRemainingLeave(LeaveType.ANNUAL_LEAVE).isPresent());
         assertTrue(voluntary.findRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).isPresent());
+        assertTrue(voluntary.findRemainingLeave(LeaveType.NON_CERTIFIED_SICK_LEAVE).isPresent());
+        assertTrue(voluntary.findRemainingLeave(LeaveType.CERTIFIED_SICK_LEAVE).isPresent());
     }
 }

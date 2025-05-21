@@ -54,6 +54,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
         Float initialRemainingDays = 2F;
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(RemainingLeave.certifiedSick(voluntary1));
         this.voluntaryRepository.save(voluntary1);
 
         this.handler.handle();
@@ -77,6 +78,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
         Float initialRemainingDays = 2F;
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(RemainingLeave.certifiedSick(voluntary1));
         this.voluntaryRepository.save(voluntary1);
 
         this.handler.handle();
@@ -84,5 +86,32 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
         assertEquals(0, v.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).getRemainingDays());
+    }
+
+    @Test
+    public void whenHandling_thenCertifiedSickRemainingLeaveUpdated() {
+        String hostAgency = "UNICEF";
+        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(hostAgency));
+        Integer identification = 26;
+        Voluntary voluntary1 = VoluntaryBuilder.instance()
+                .withId(15)
+                .withEodDate(LocalDate.now().minusMonths(13))
+                .withManager(manager)
+                .withHostAgency(hostAgency)
+                .withEodDate(LocalDate.now().minusMonths(15))
+                .withIdentificationNumber(identification).build();
+        Float initialRemainingDays = 2F;
+        RemainingLeave sickLeave = RemainingLeave.certifiedSick(voluntary1);
+        sickLeave.changeRemainingDays(15F);
+        voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(sickLeave);
+        this.voluntaryRepository.save(voluntary1);
+
+        this.handler.handle();
+
+        Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
+        assertNotNull(v);
+        assertEquals(30, v.getRemainingLeave(LeaveType.CERTIFIED_SICK_LEAVE).getRemainingDays());
     }
 }

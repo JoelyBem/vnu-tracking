@@ -4,6 +4,7 @@ import com.vnu.trak_in.leave.entity.LeaveType;
 import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.service.AnnualLeaveCalculator;
 import com.vnu.trak_in.leave.service.EducationalLeaveCalculator;
+import com.vnu.trak_in.leave.service.SickLeaveCalculator;
 import com.vnu.trak_in.user.entity.Voluntary;
 import com.vnu.trak_in.user.repository.VoluntaryRepository;
 import jakarta.transaction.Transactional;
@@ -34,6 +35,7 @@ public class Handler {
     private void handleOne(Voluntary voluntary) {
         this.refreshAnnualLeave(voluntary);
         this.refreshEducationalLeave(voluntary);
+        this.refreshCertifiedSickLeave(voluntary);
 
         this.repository.save(voluntary);
     }
@@ -46,5 +48,10 @@ public class Handler {
     private void refreshEducationalLeave(Voluntary voluntary) {
         RemainingLeave educational = voluntary.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE);
         educational.changeRemainingDays(this.educationalLeaveCalculator.refreshRemainingDays(voluntary.getContract().getEodDate(), educational.getRemainingDays()));
+    }
+
+    private void refreshCertifiedSickLeave(Voluntary voluntary) {
+        RemainingLeave sick = voluntary.getRemainingLeave(LeaveType.CERTIFIED_SICK_LEAVE);
+        sick.changeRemainingDays(SickLeaveCalculator.recalculateForExistingContract(voluntary.getContract().getEodDate(), sick.getRemainingDays()));
     }
 }
