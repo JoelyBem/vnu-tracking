@@ -5,7 +5,6 @@ import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.service.LeaveFactory;
 import com.vnu.trak_in.user.entity.Voluntary;
 import com.vnu.trak_in.user.repository.VoluntaryRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service("init_leave_for_voluntary")
@@ -19,13 +18,20 @@ public class Handler {
     }
 
     public void handle(Command command) {
-        this.initAnnualLeave(command);
+        Voluntary voluntary = this.voluntaryRepository.findByIdentificationNumber(command.getIdentificationNumber()).orElseThrow(() -> new EntityNotFoundException("Voluntary not found."));
+        this.initAnnualLeave(voluntary);
+        this.initEducationalLeave(voluntary);
+
+        this.voluntaryRepository.save(voluntary);
     }
 
-    private void initAnnualLeave(Command command) {
-        Voluntary voluntary = this.voluntaryRepository.findByIdentificationNumber(command.getIdentificationNumber()).orElseThrow(() -> new EntityNotFoundException("Voluntary not found."));
+    private void initAnnualLeave(Voluntary voluntary) {
         RemainingLeave annualRemainingLeave = this.leaveFactory.makeRemainingAnnualLeave(voluntary);
         voluntary.addRemainingLeave(annualRemainingLeave);
-        this.voluntaryRepository.save(voluntary);
+    }
+
+    private void initEducationalLeave(Voluntary voluntary) {
+        RemainingLeave educational = this.leaveFactory.makeRemainingEducationalLeave(voluntary);
+        voluntary.addRemainingLeave(educational);
     }
 }

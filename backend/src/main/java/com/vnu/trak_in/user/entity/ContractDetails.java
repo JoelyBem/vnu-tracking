@@ -81,4 +81,8 @@ public class ContractDetails {
     public LocalDate getEodDate() {
         return this.eodDate;
     }
+
+    public Integer getContractDuration() {
+        return this.contractDuration;
+    }
 }

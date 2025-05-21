@@ -16,11 +16,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
+@Transactional
 public class InitLeaveHandlerTest {
     @Autowired
     private Handler handler;
@@ -58,5 +60,6 @@ public class InitLeaveHandlerTest {
         voluntary = this.voluntaryRepository.findByIdentificationNumber(identificationNumber).orElseThrow();
 
         assertTrue(voluntary.findRemainingLeave(LeaveType.ANNUAL_LEAVE).isPresent());
+        assertTrue(voluntary.findRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).isPresent());
     }
 }

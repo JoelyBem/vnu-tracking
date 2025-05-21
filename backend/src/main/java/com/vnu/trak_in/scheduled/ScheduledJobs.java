@@ -1,6 +1,6 @@
 package com.vnu.trak_in.scheduled;
 
-import com.vnu.trak_in.leave.usecase.allocateAutoMonthlyLeave.Handler;
+import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import org.springframework.scheduling.annotation.Scheduled;
 
 public class ScheduledJobs {
