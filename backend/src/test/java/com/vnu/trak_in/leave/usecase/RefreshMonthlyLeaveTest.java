@@ -8,15 +8,17 @@ import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.leave.DayOff;
 import com.vnu.trak_in.leave.entity.LeaveType;
 import com.vnu.trak_in.leave.entity.RemainingLeave;
-import com.vnu.trak_in.leave.usecase.allocateAutoMonthlyLeave.Handler;
+import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Voluntary;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-public class AllocateAutoMonthlyLeaveTest extends AbstractIntegrationTestCase {
+public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     private final Faker faker = new Faker();
 
     @Autowired
@@ -40,7 +42,7 @@ public class AllocateAutoMonthlyLeaveTest extends AbstractIntegrationTestCase {
     }
 
     @Test
-    public void whenHandlingWithAnnualRemainingLeave_thenRemainingLeaveUpdated() {
+    public void whenHandling_thenAnnualRemainingLeaveUpdated() {
         String hostAgency = "UNICEF";
         Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(hostAgency));
         Integer identification = 26;
@@ -51,6 +53,7 @@ public class AllocateAutoMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withIdentificationNumber(identification).build();
         Float initialRemainingDays = 2F;
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
         this.voluntaryRepository.save(voluntary1);
 
         this.handler.handle();
@@ -58,5 +61,28 @@ public class AllocateAutoMonthlyLeaveTest extends AbstractIntegrationTestCase {
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
         assertEquals(initialRemainingDays + DayOff.ANNUAL_LEAVE_PER_MONTH, v.getRemainingLeave(LeaveType.ANNUAL_LEAVE).getRemainingDays());
+    }
+
+    @Test
+    public void whenHandling_thenEducationalRemainingLeaveUpdated() {
+        String hostAgency = "UNICEF";
+        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(hostAgency));
+        Integer identification = 26;
+        Voluntary voluntary1 = VoluntaryBuilder.instance()
+                .withId(15)
+                .withManager(manager)
+                .withHostAgency(hostAgency)
+                .withEodDate(LocalDate.now().minusMonths(15))
+                .withIdentificationNumber(identification).build();
+        Float initialRemainingDays = 2F;
+        voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
+        voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
+        this.voluntaryRepository.save(voluntary1);
+
+        this.handler.handle();
+
+        Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
+        assertNotNull(v);
+        assertEquals(0, v.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).getRemainingDays());
     }
 }

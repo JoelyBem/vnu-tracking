@@ -36,6 +36,10 @@ public class RemainingLeave {
         return new RemainingLeave(voluntary, LeaveType.ANNUAL_LEAVE, remainingDays);
     }
 
+    public static RemainingLeave educational(Voluntary voluntary, Float remainingDays) {
+        return new RemainingLeave(voluntary, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
+    }
+
     public Float getRemainingDays() {
         return this.remainingDays;
     }
