@@ -1,10 +1,12 @@
 package com.vnu.trak_in.leave.entity;
 
 public enum LeaveType {
-    ANNUAL_LEAVE("ANL", false),
+    ANNUAL_LEAVE("AN", false),
     EDUCATIONAL_LEAVE("EDU", false),
-    NON_CERTIFIED_SICK_LEAVE("NC_SL", false),
-    CERTIFIED_SICK_LEAVE("C_SL", true);
+    NON_CERTIFIED_SICK_LEAVE("NCS", false),
+    CERTIFIED_SICK_LEAVE("CS", true),
+    MATERNITY_LEAVE("MAT", true),
+    PARENTAL_LEAVE("PAR", true);
 
     private final String code;
     private final Boolean needCertificate;

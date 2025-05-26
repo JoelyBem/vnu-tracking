@@ -2,6 +2,7 @@ package com.vnu.trak_in.service;
 
 import com.vnu.trak_in.administration.service.UserFactory;
 import com.vnu.trak_in.user.entity.Role;
+import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.User;
 import com.vnu.trak_in.user.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;
@@ -27,7 +28,7 @@ public class UserFactoryUnitTests {
     public void administratorCreated() {
         when(userRepository.getNextSequenceValue()).thenReturn(1);
 
-        User administrator = this.userFactory.makeAdministrator("First name", "Last name", "admin", 123456, "pass");
+        User administrator = this.userFactory.makeAdministrator("First name", "Last name", "admin", Sex.MALE, 123456, "pass");
         assertEquals("First name", administrator.getFirstName());
         assertEquals("Last name", administrator.getLastName());
         assertEquals("admin", administrator.getUsername());

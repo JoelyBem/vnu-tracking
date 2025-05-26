@@ -1,6 +1,7 @@
 package com.vnu.trak_in.builder;
 
 import com.vnu.trak_in.user.entity.Manager;
+import com.vnu.trak_in.user.entity.Sex;
 
 public class ManagerBuilder extends UserBuilder<ManagerBuilder, Manager> {
     private String hostAgency = "UNICEF";
@@ -20,6 +21,7 @@ public class ManagerBuilder extends UserBuilder<ManagerBuilder, Manager> {
                 this.firstName != null ? this.firstName : this.faker.name().firstName(),
                 this.lastName != null ? this.lastName : this.faker.name().lastName(),
                 this.username != null ? this.username : this.faker.name().username(),
+                this.sex != null ? this.sex : Sex.MALE,
                 this.identificationNumber != null ? this.identificationNumber : this.faker.number().randomDigitNotZero(),
                 this.password != null ? this.password : this.faker.internet().password(),
                 hostAgency != null ? this.hostAgency : this.faker.company().name());

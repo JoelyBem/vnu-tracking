@@ -31,8 +31,8 @@ public class Voluntary extends User implements EventReleasable {
         this.contract = new ContractDetails();
     }
 
-    public Voluntary(Integer id, String firstName, String lastName, String username, Integer identificationNumber, String password, ContractDetails contract) {
-        super(id, firstName, lastName, username, identificationNumber, password, Role.VOLUNTARY);
+    public Voluntary(Integer id, String firstName, String lastName, String username, Sex sex, Integer identificationNumber, String password, ContractDetails contract) {
+        super(id, firstName, lastName, username, sex, identificationNumber, password, Role.VOLUNTARY);
         this.contract = contract;
         this.events = new ArrayList<>();
         this.events.add(new VoluntaryCreated(this.identificationNumber));

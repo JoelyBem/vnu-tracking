@@ -37,7 +37,7 @@ public class UserController {
 
     @PostMapping("/voluntaries/add")
     public ResponseEntity<Void> addVoluntary(@RequestBody @Valid CreateVoluntaryDTO request) {
-        this.addVoluntaryHandler.handle(new Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getIdentificationNumber(),
+        this.addVoluntaryHandler.handle(new Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(), request.getIdentificationNumber(),
                 request.getPassword(), request.getRegionalUnit(), request.getEodDate(), request.getContractDuration(), request.getDutyStation(),
                 request.getEodAtDutyStation(), request.getHostAgency(), request.getPlaceOfHomeLeave(), request.getManagerId()));
 
@@ -51,7 +51,7 @@ public class UserController {
 
     @PostMapping("/managers/add")
     public ResponseEntity<Void> addManager(@RequestBody @Valid CreateManagerDTO request) {
-        this.addManagerHandler.handle(new com.vnu.trak_in.administration.usecase.addmanager.Command(request.getFirstName(), request.getLastName(), request.getUserName(),
+        this.addManagerHandler.handle(new com.vnu.trak_in.administration.usecase.addmanager.Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(),
                 request.getIdentificationNumber(), request.getPassword(), request.getHostAgency()));
 
         return ResponseEntity.status(HttpStatus.CREATED).build();

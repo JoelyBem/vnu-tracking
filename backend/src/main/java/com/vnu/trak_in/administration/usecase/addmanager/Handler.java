@@ -25,7 +25,7 @@ public class Handler {
             throw new DuplicateEntityException(String.format("User with identification number %d already exists", command.identificationNumber()));
         }
 
-        User manager = this.userFactory.makeManager(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password(), command.hostAgency());
+        User manager = this.userFactory.makeManager(command.firstName(), command.lastName(), command.userName(), command.sex(), command.identificationNumber(), command.password(), command.hostAgency());
         this.repository.save(manager);
     }
 }
