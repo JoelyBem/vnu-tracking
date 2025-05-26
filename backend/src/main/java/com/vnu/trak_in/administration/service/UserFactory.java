@@ -15,11 +15,11 @@ public class UserFactory {
         this.userRepository = userRepository;
     }
 
-    public Administrator makeAdministrator(String firstName, String lastName, String userName, Integer identificationNumber, String password) {
-        return new Administrator(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, identificationNumber, password);
+    public Administrator makeAdministrator(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber, String password) {
+        return new Administrator(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, sex, identificationNumber, password);
     }
 
-    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
+    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);
@@ -27,11 +27,11 @@ public class UserFactory {
         Objects.requireNonNull(hostAgency);
         Objects.requireNonNull(placeOfHomeLeave);
         ContractDetails details = new ContractDetails(regionalUnit, eodDate, contractDuration, dutyStation, eodAtDutyStation, hostAgency, placeOfHomeLeave, manager);
-        return new Voluntary(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, identificationNumber, password, details);
+        return new Voluntary(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, sex, identificationNumber, password, details);
     }
 
-    public Manager makeManager(String firstName, String lastName, String userName, Integer identificationNumber, String password, String hostAgency) {
+    public Manager makeManager(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber, String password, String hostAgency) {
         Objects.requireNonNull(hostAgency);
-        return new Manager(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, identificationNumber, password, hostAgency);
+        return new Manager(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, sex, identificationNumber, password, hostAgency);
     }
 }

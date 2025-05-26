@@ -1,9 +1,11 @@
 package com.vnu.trak_in.administration.dto;
 
+import com.vnu.trak_in.user.entity.Sex;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
-public class CreateManagerDTO {
+public final class CreateManagerDTO {
     @NotEmpty(message = "First name should not be empty.")
     private final String firstName;
 
@@ -22,11 +24,15 @@ public class CreateManagerDTO {
     @NotEmpty(message = "Host agency should not be empty.")
     private final String hostAgency;
 
-    public CreateManagerDTO(String firstName, String lastName, String userName, Integer identificationNumber,
+    @NotNull
+    private final Sex sex;
+
+    public CreateManagerDTO(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber,
                             String password, String hostAgency) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
+        this.sex = sex;
         this.identificationNumber = identificationNumber;
         this.password = password;
         this.hostAgency = hostAgency;
@@ -54,5 +60,9 @@ public class CreateManagerDTO {
 
     public String getHostAgency() {
         return hostAgency;
+    }
+
+    public Sex getSex() {
+        return sex;
     }
 }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
+import com.vnu.trak_in.user.entity.Sex;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -23,6 +24,9 @@ public class CreateVoluntaryDTO {
 
     @NotEmpty(message = "Username should not be empty.")
     private final String userName;
+
+    @NotNull
+    private final Sex sex;
 
     @Positive(message = "Identification number should be positive.")
     @NotNull(message = "Identification number should be specified.")
@@ -59,12 +63,13 @@ public class CreateVoluntaryDTO {
 
     private final DateTimeFormatter dateFormatter;
 
-    public CreateVoluntaryDTO(String firstName, String lastName, String userName, Integer identificationNumber,
+    public CreateVoluntaryDTO(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber,
                               String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation,
                               String eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Integer managerId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
+        this.sex = sex;
         this.identificationNumber = identificationNumber;
         this.password = password;
         this.regionalUnit = regionalUnit;
@@ -129,6 +134,10 @@ public class CreateVoluntaryDTO {
 
     public Integer getContractDuration() {
         return this.contractDuration;
+    }
+
+    public Sex getSex() {
+        return sex;
     }
 }
 

@@ -1,5 +1,7 @@
 package com.vnu.trak_in.administration.usecase.addmanager;
 
-public record Command (String firstName, String lastName, String userName, Integer identificationNumber,
+import com.vnu.trak_in.user.entity.Sex;
+
+public record Command (String firstName, String lastName, String userName, Sex sex, Integer identificationNumber,
                        String password, String hostAgency) {
 }

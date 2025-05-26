@@ -30,7 +30,7 @@ final public class Handler {
             throw new RuntimeException(String.format("User with identification number %d already exists", command.identificationNumber()));
         }
 
-        Administrator administrator = this.userFactory.makeAdministrator(command.firstName(), command.lastName(), command.userName(), command.identificationNumber(), command.password());
+        Administrator administrator = this.userFactory.makeAdministrator(command.firstName(), command.lastName(), command.userName(), command.sex(), command.identificationNumber(), command.password());
         this.administratorRepository.save(administrator);
     }
 }

@@ -2,6 +2,7 @@ package com.vnu.trak_in.builder;
 
 import com.vnu.trak_in.user.entity.ContractDetails;
 import com.vnu.trak_in.user.entity.Manager;
+import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
 
 import java.time.LocalDate;
@@ -64,6 +65,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
                 this.firstName != null ? this.firstName : this.faker.name().firstName(),
                 this.lastName != null ? this.lastName : this.faker.name().lastName(),
                 this.username != null ? this.username : this.faker.name().username(),
+                this.sex != null ? this.sex : Sex.MALE,
                 this.identificationNumber != null ? this.identificationNumber : this.faker.number().randomDigitNotZero(),
                 this.password != null ? this.password : this.faker.internet().password(),
                 new ContractDetails(this.regionalUnit != null ? this.regionalUnit : this.faker.address().cityName(),

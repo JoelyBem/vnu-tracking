@@ -29,13 +29,18 @@ public abstract class User {
     @Column(nullable = false)
     protected String authority;
 
+    @Convert(converter = SexConverter.class)
+    @Column(nullable = false)
+    protected Sex sex;
+
     public User() { }
 
-    public User(Integer id, String firstName, String lastName, String username, Integer identificationNumber, String password, Role role) {
+    public User(Integer id, String firstName, String lastName, String username, Sex sex, Integer identificationNumber, String password, Role role) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
+        this.sex = sex;
         this.identificationNumber = identificationNumber;
         this.password = password;
         this.authority = role.name;
@@ -68,5 +73,9 @@ public abstract class User {
 
     public Integer getId() {
         return this.id;
+    }
+
+    public Sex getSex() {
+        return this.sex;
     }
 }

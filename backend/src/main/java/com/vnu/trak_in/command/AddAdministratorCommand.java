@@ -2,6 +2,7 @@ package com.vnu.trak_in.command;
 
 import com.vnu.trak_in.administration.usecase.addadministrator.Command;
 import com.vnu.trak_in.administration.usecase.addadministrator.Handler;
+import com.vnu.trak_in.user.entity.Sex;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
 
@@ -29,13 +30,16 @@ final public class AddAdministratorCommand {
         System.out.println("Entrer le nom d'utilisateur:");
         String username = scanner.nextLine();
 
+        System.out.println("Enter le sex:");
+        Sex sex = Sex.valueOf(scanner.nextLine().toUpperCase());
+
         System.out.println("Enter le numero d'identification:");
         Integer identification = Integer.parseInt(scanner.nextLine());
 
         System.out.println("Enter password:");
         String password = scanner.nextLine();
 
-        this.addAdministratorHandler.handle(new Command(firstName, lastName, username, identification, password));
+        this.addAdministratorHandler.handle(new Command(firstName, lastName, username, sex, identification, password));
 
         return String.format("Administrator %s added successfully", identification);
     }

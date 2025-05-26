@@ -2,6 +2,7 @@ package com.vnu.trak_in.leave.entity;
 
 import com.vnu.trak_in.leave.DayOff;
 import com.vnu.trak_in.leave.service.SickLeaveCalculator;
+import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
 import jakarta.persistence.*;
 

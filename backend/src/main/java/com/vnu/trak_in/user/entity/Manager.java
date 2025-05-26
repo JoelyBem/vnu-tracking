@@ -10,8 +10,8 @@ public class Manager extends User {
     @Column(nullable = false)
     private String hostAgency;
 
-    public Manager(Integer id, String firstName, String lastName, String username, Integer identificationNumber, String password, String hostAgency) {
-        super(id, firstName, lastName, username, identificationNumber, password, Role.MANAGER);
+    public Manager(Integer id, String firstName, String lastName, String username, Sex sex, Integer identificationNumber, String password, String hostAgency) {
+        super(id, firstName, lastName, username, sex, identificationNumber, password, Role.MANAGER);
         this.hostAgency = hostAgency;
     }
 
