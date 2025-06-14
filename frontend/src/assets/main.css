@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+    --color-screen: #F6F7F9;
+    --color-grey: #303D4C;
+    --color-light-gray: #45494C;
+    --color-light-blue: #CEE6F2;
+    --color-tertiary: #E85D30;
+    --color-secondary: #F6F7F9;
+    --text-primary: 32px;
+    --font-weight-primary: 450;
+}
+
+@layer components {
+    h1 {
+        @apply text-primary;
+        @apply font-primary;
+    }
+
+    input {
+        background-color: white;
+        height: 35px;
+    }
+}
