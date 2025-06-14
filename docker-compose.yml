@@ -26,11 +26,26 @@ services:
     volumes:
       - postgres:/var/lib/postgresql/data
     ports:
-      - 54320:5432
+      - "54320:5432"
     environment:
       POSTGRES_USER: trackin
       POSTGRES_DB: trackin
       POSTGRES_PASSWORD: trackin
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    command: sh -c 'yarn dev'
+
+  node-cli:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
 
 volumes:
   postgres:
