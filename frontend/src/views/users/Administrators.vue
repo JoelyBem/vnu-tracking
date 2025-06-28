@@ -1,11 +1,8 @@
-<script setup lang="ts">
+<template>
+  
+</template>
+
+<script>
 
 </script>
 
-<template>
-
-</template>
-
-<style scoped>
-
-</style>
