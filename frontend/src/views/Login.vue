@@ -1,5 +1,24 @@
 <script setup>
 import calendar from '../assets/img/calendar.png'
+import {ref} from 'vue'
+import {Api} from '@/api/admin.js'
+import {toast} from 'vue3-toastify'
+import {useUser} from '@/stores/user.js'
+import router from '@/router/index.js'
+
+const email = ref('')
+const password = ref('')
+const userStore = useUser()
+
+function login(e) {
+  e.preventDefault()
+  Api.authenticate(email.value, password.value).then((response) => {
+    userStore.login(response.data.username, response.data.token)
+    router.push('/admin/users/administrators')
+  }).catch(() => {
+    toast.error("Wrong e-mail or password.")
+  })
+}
 </script>
 
 <template>
@@ -20,12 +39,12 @@ import calendar from '../assets/img/calendar.png'
       <div class="flex flex-col w-80 h-80">
         <h1 class="mb-6">Log in</h1>
         <div class="flex flex-col h-fit justify-between">
-          <form class="flex flex-col" method="post">
+          <form class="flex flex-col">
             <label for="email">E-mail</label>
-            <input class="shadow-md mt-4 rounded-xs h-10" type="email" name="email" />
+            <input class="shadow-md mt-4 rounded-xs h-10" type="text" name="email" v-model="email" />
             <label class="mt-6" for="password">Password</label>
-            <input class="shadow-md mt-4 mb-6 rounded-xs h-10" type="password" name="password" />
-            <button class="bg-grey text-secondary rounded-[20px] h-12" type="submit"> Log in </button>
+            <input class="shadow-md mt-4 mb-6 rounded-xs h-10" type="password" name="password" v-model="password" />
+            <button @click="login" class="bg-grey text-secondary rounded-[20px] h-12" type="submit"> Log in </button>
           </form>
         </div>
       </div>
