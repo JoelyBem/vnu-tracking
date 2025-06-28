@@ -8,6 +8,15 @@ import {faCalendarPlus} from '@fortawesome/free-solid-svg-icons'
 import {faBars} from '@fortawesome/free-solid-svg-icons'
 import {faArrowRightFromBracket} from '@fortawesome/free-solid-svg-icons'
 import UnvLogo from '../assets/img/unv_logo.svg'
+import {useUser} from '@/stores/user.js'
+import router from '@/router/index.js'
+
+const userStore = useUser()
+
+function logout() {
+  userStore.logout()
+  router.push('/admin/login')
+}
 </script>
 
 <template>
@@ -53,7 +62,7 @@ import UnvLogo from '../assets/img/unv_logo.svg'
         <div class="mr-5">
           <span class="underline">joelyrasolofondranohatra@gmail.com</span>
           <button class="ml-2">
-            <FontAwesomeIcon :icon="faArrowRightFromBracket" />
+            <FontAwesomeIcon @click="logout" :icon="faArrowRightFromBracket" />
           </button>
         </div>
       </header>
