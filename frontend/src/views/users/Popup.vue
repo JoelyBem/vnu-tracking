@@ -14,7 +14,6 @@
       <h1 class="text-2xl font-bold mb-8 text-center">Add new voluntary</h1>
       
       <div class="flex flex-row gap-8">
-        <!-- Left Column - Personal Info -->
         <div class="w-1/2 space-y-6">
           <div class="pb-6">
             <div class="space-y-4">
@@ -54,10 +53,8 @@
           </div>
         </div>
         
-        <!-- Vertical divider - visible on all screens -->
         <div class="border-l border-gray-300"></div>
         
-        <!-- Right Column - Professional Info -->
         <div class="w-1/2 space-y-6">
           <div class="pb-6">
             <div class="space-y-4">
