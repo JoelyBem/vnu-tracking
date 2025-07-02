@@ -1,6 +1,7 @@
 import Login from '@/views/Login.vue';
 import {createWebHistory, createRouter} from 'vue-router';
 import Administrators from '@/views/users/Administrators.vue'
+import Voluntaires from '@/views/users/Voluntaires.vue'
 import Base from '@/layouts/Base.vue'
 import {useUser} from '@/stores/user'
 
@@ -27,6 +28,16 @@ const routes = [
             }
         ]
     },
+    {
+        path: '/users/',
+        component: Base,
+        children: [
+            {
+                path: 'voluntaires',
+                component: Voluntaires,
+            }
+        ]
+    }
 ];
 
 const router = createRouter({history: createWebHistory(), routes: routes});
