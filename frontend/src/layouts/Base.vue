@@ -23,16 +23,12 @@ function logout() {
 
 const isSidebarCollapsed = ref(false);
 const areIconsExpanded = ref(false);
-const activeMenuItem = ref(null);
 
 const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value;
   areIconsExpanded.value = !areIconsExpanded.value;
 };
 
-const setActiveItem = (itemName) => {
-  activeMenuItem.value = itemName;
-};
 </script>
 
 <template>
@@ -61,37 +57,35 @@ const setActiveItem = (itemName) => {
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
+
+          <router-link :to="{name: 'administrators'}" >
+            <li
+              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUserGear"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Administrators</a>
+            </li>
+          </router-link>
+
+          <router-link :to="{name: 'voluntaries'}" >
+            <li
+              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUser"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
+            </li>
+          </router-link>
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'administrators'}"
-            @click="setActiveItem('administrators')"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUserGear"
-            />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Administrators</a>
-          </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'voluntaries'}"
-            @click="setActiveItem('voluntaries')"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUser"
-            />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
-          </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'managers'}"
-            @click="setActiveItem('managers')"
           >
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
@@ -108,8 +102,6 @@ const setActiveItem = (itemName) => {
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'history'}"
-            @click="setActiveItem('history')"
           >
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
@@ -121,8 +113,6 @@ const setActiveItem = (itemName) => {
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'pending'}"
-            @click="setActiveItem('pending')"
           >
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"

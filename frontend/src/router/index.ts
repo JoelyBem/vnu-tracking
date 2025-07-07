@@ -22,22 +22,17 @@ const routes = [
         },
         children: [
             {
-                name: 'AdministratorList',
+                name: 'administrators',
                 path: 'users/administrators',
                 component: Administrators,
-            }
+            },
+            {
+                path: 'users/voluntaires',
+                name: 'voluntaries',
+                component: Voluntaires,
+            },
         ]
     },
-    {
-        path: '/users/',
-        component: Base,
-        children: [
-            {
-                path: 'voluntaires',
-                component: Voluntaires,
-            }
-        ]
-    }
 ];
 
 const router = createRouter({history: createWebHistory(), routes: routes});

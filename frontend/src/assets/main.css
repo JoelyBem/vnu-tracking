@@ -33,4 +33,9 @@
         background-color: rgb(255, 255, 255);
         height: 35px;
     }
+
+    a.router-link-active > li {
+        @apply bg-tertiary;
+        @apply rounded-lg;
+    }
 }
