@@ -8,6 +8,7 @@ import com.vnu.trak_in.user.entity.Sex;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -63,13 +64,17 @@ public class CreateVoluntaryDTO {
 
     private final DateTimeFormatter dateFormatter;
 
-    public CreateVoluntaryDTO(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber,
+    public CreateVoluntaryDTO(String firstName, String lastName, String userName, String sex, Integer identificationNumber,
                               String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation,
                               String eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Integer managerId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
-        this.sex = sex;
+        try {
+            this.sex = Sex.valueOf(sex);
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Sex should be MALE or FEMALE.");
+        }
         this.identificationNumber = identificationNumber;
         this.password = password;
         this.regionalUnit = regionalUnit;

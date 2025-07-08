@@ -4,6 +4,7 @@ import com.vnu.trak_in.exception.DuplicateEntityException;
 import com.vnu.trak_in.exception.EntityNotFoundException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -44,5 +45,10 @@ public class ExceptionControllerAdvice {
         Error error = new Error(e.getMessage());
 
         return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<Void> wrongCredentials(AuthenticationException e) {
+        return ResponseEntity.status(401).build();
     }
 }
