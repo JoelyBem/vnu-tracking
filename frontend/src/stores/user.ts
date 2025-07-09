@@ -12,11 +12,12 @@ export const useUser = defineStore('user', {
     },
     actions: {
         login(name, token) {
+            const currentDate = new Date()
             this.name = name
             this.token = token
             this.isAuthenticated = true
             const session = {name: name, token: token}
-            cookies.set('session', session)
+            cookies.set('session', session, {expires: new Date(currentDate.getTime() + 3600 * 1000)})
         },
         logout() {
             this.name = null
