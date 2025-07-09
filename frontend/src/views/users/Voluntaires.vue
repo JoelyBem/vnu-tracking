@@ -1,8 +1,6 @@
 <script setup>
 import AddVolunteer from '@/components/AddVolunteer.vue'
 import {onMounted, ref} from 'vue'
-import axios from '@/api/axios.js'
-import Voluntary from '@/api/Voluntary.js'
 import {useAdminApi} from '@/composables/AdminApi.js'
 
 const showPopup = ref(false);
