@@ -38,6 +38,7 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req -> req.requestMatchers("/api/login").permitAll())
+                .authorizeHttpRequests(req -> req.requestMatchers("/error").permitAll())
                 .authorizeHttpRequests(req -> req.anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(this.unauthorizedHandler))
                 .addFilterBefore(this.authTokenFilter(), UsernamePasswordAuthenticationFilter.class);

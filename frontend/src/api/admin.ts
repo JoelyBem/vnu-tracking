@@ -8,5 +8,5 @@ export const Api = {
             username: username,
             password: password,
         })
-    }
+    },
 }

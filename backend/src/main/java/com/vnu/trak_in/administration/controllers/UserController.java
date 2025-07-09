@@ -3,26 +3,33 @@ package com.vnu.trak_in.administration.controllers;
 import com.vnu.trak_in.administration.dto.CreateManagerDTO;
 import com.vnu.trak_in.administration.dto.CreateVoluntaryDTO;
 import com.vnu.trak_in.administration.dto.UserDTO;
+import com.vnu.trak_in.administration.dto.VoluntaryDTO;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Command;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Handler;
 import com.vnu.trak_in.user.entity.Role;
 import com.vnu.trak_in.user.repository.UserRepository;
+import com.vnu.trak_in.user.repository.VoluntaryRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.StreamSupport;
+
 @RestController
 @RequestMapping("/api/admin/user")
 public class UserController {
     private final UserRepository repository;
+    private final VoluntaryRepository volunteerRepository;
     private final Handler addVoluntaryHandler;
     private final com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler;
 
-    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler) {
+    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler, VoluntaryRepository volunteerRepository) {
         this.repository = repository;
         this.addVoluntaryHandler = addVoluntaryHandler;
         this.addManagerHandler = addManagerHandler;
+        this.volunteerRepository = volunteerRepository;
     }
 
     @GetMapping("/administrators")
@@ -31,8 +38,8 @@ public class UserController {
     }
 
     @GetMapping("/voluntaries")
-    public Iterable<UserDTO> voluntaries() {
-        return UserDTO.fromUsers(this.repository.findByAuthority(Role.VOLUNTARY.name));
+    public List<VoluntaryDTO> volunteers() {
+        return this.volunteerRepository.findAll().stream().map(VoluntaryDTO::fromVoluntary).toList();
     }
 
     @PostMapping("/voluntaries/add")

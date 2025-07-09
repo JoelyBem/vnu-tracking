@@ -46,9 +46,4 @@ public class ExceptionControllerAdvice {
 
         return ResponseEntity.badRequest().body(error);
     }
-
-    @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<Void> wrongCredentials(AuthenticationException e) {
-        return ResponseEntity.status(401).build();
-    }
 }

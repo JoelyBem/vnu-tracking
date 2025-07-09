@@ -85,4 +85,8 @@ public class ContractDetails {
     public Integer getContractDuration() {
         return this.contractDuration;
     }
+
+    public String getDutyStation() {
+        return this.dutyStation;
+    }
 }

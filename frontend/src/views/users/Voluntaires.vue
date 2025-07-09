@@ -1,53 +1,44 @@
-<script>
-import Popup from '@/views/users/Popup.vue'
+<script setup>
+import Popup from '@/components/Popup.vue'
+import {onMounted, ref} from 'vue'
+import axios from '@/api/axios.js'
+import Voluntary from '@/api/Voluntary.js'
 
-export default {
-  components: {
-    Popup,
-  },
-  data() {
-    return {
-      showPopup: false,
-      hostAgency: 'Agency A',
-      dutyStation: '',
-      firstName: '',
-      lastName: '',
-      isActive: 'Yes',
-      agencies: ['Agency A', 'Agency B', 'Agency C', 'Agency D', 'Agency E', 'Agency F', 'Agency G', 'Agency H'],
-      volunteers: [
-        { name: 'John Doe', id: '123456', sex: 'Male', hostAgency: 'Agency A', dutyStation: 'Agency A' },
-        { name: 'Bob Johnson', id: '789012', sex: 'Male', hostAgency: 'Agency C', dutyStation: 'Agency C' },
-        { name: 'Alice Smith', id: '654321', sex: 'Female', hostAgency: 'Agency B', dutyStation: 'Agency B' },
-        { name: 'Noah Wilson', id: '901234', sex: 'Male', hostAgency: 'Agency E', dutyStation: 'Agency E' },
-        { name: 'Emma Brown', id: '345678', sex: 'Female', hostAgency: 'Agency D', dutyStation: 'Agency D' },
-        { name: 'Liam Martinez', id: '135790', sex: 'Male', hostAgency: 'Agency G', dutyStation: 'Agency G' },
-        { name: 'Olivia Garcia', id: '567890', sex: 'Female', hostAgency: 'Agency F', dutyStation: 'Agency F' },
-        { name: 'Sophia', id: '246801', sex: 'Female', hostAgency: 'Agency H', dutyStation: 'Agency H' }
-      ]
-    }
-  },
-  methods: {
-    search() {
-      console.log('Search clicked');
-    },
-    clear() {
-      this.hostAgency = 'Agency A';
-      this.dutyStation = '';
-      this.firstName = '';
-      this.lastName = '';
-      this.isActive = 'Yes';
-      console.log('Clear clicked');
-    },
-    openPopup() {
-      this.showPopup = true;
-      document.body.style.overflow = 'hidden';
-    },
-    closePopup() {
-      this.showPopup = false;
-      document.body.style.overflow = '';
-    }
-  }
+const showPopup = ref(false);
+const hostAgency = ref('Agency A')
+const dutyStation = ref('');
+const firstName = ref('');
+const lastName = ref('');
+const isActive = ref('Yes');
+const agencies = ref([]);
+const volunteers = ref([]);
+
+onMounted(() => {
+  axios.get('/admin/user/voluntaries')
+      .then((r) => {
+        volunteers.value = Voluntary.parse(r.data)
+      })
+      .catch((e) => {
+        console.log(e)
+      })
+})
+
+const search = () => {
+  console.log(search)
 }
+
+const clear = () => {
+  console.log('Clear clicked.');
+}
+
+const openPopup = () => {
+  showPopup.value = true;
+}
+
+const closePopup = () => {
+  showPopup.value = false;
+}
+
 </script>
 
 <template>
@@ -130,8 +121,9 @@ export default {
       <table class="w-full mt-5 border-collapse">
         <thead>
           <tr>
-            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Name</th>
-            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">ID</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Identification Number</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">First name</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Last name</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Sex</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Host Agency</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Duty Station</th>
@@ -143,8 +135,9 @@ export default {
             :key="volunteer.id" 
             :class="index % 2 === 0 ? 'bg-bleu-light' : 'bg-gray-50'"
           >
-            <td class="p-3 border-b border-gray-300">{{ volunteer.name }}</td>
-            <td class="p-3 border-b border-gray-300">{{ volunteer.id }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.identificationNumber }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.firstName }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.lastName }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.sex }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.hostAgency }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.dutyStation }}</td>
