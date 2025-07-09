@@ -28,7 +28,10 @@ const search = () => {
 }
 
 const clear = () => {
-  console.log('Clear clicked.');
+  firstName.value = null
+  lastName.value = null
+  isActive.value = 'ALL'
+  dutyStation.value = null
 }
 
 const openPopup = () => {
