@@ -1,8 +1,9 @@
 <script setup>
-import Popup from '@/components/Popup.vue'
+import AddVolunteer from '@/components/AddVolunteer.vue'
 import {onMounted, ref} from 'vue'
 import axios from '@/api/axios.js'
 import Voluntary from '@/api/Voluntary.js'
+import {useAdminApi} from '@/composables/AdminApi.js'
 
 const showPopup = ref(false);
 const hostAgency = ref('Agency A')
@@ -13,14 +14,12 @@ const isActive = ref('Yes');
 const agencies = ref([]);
 const volunteers = ref([]);
 
+const { getVolunteers } = useAdminApi()
+
 onMounted(() => {
-  axios.get('/admin/user/voluntaries')
-      .then((r) => {
-        volunteers.value = Voluntary.parse(r.data)
-      })
-      .catch((e) => {
-        console.log(e)
-      })
+  getVolunteers().then(r => {
+    volunteers.value = r
+  })
 })
 
 const search = () => {
@@ -146,12 +145,11 @@ const closePopup = () => {
       </table>
     </div>
 
-    <!-- Popup avec fond très clair -->
-    <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center">
+    <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
-        <Popup @close="closePopup" />
+        <AddVolunteer @close="closePopup" />
       </div>
   </div>
 </template>

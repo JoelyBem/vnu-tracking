@@ -38,7 +38,6 @@ const toggleSidebar = () => {
       class="relative inset-y-0 left-0 bg-light-blue text-black transition-all duration-300 ease-in-out flex flex-col"
       :class="isSidebarCollapsed ? 'w-20' : 'w-64'"
     >
-      <!-- Logo -->
       <div class="py-4 flex flex-col items-center">
         <template v-if="!isSidebarCollapsed">
           <h2 class="w-36 h-8 rounded-2xl bg-tertiary text-lg font-primary text-center">UNV Tracking</h2>
@@ -50,7 +49,6 @@ const toggleSidebar = () => {
         </template>
       </div>
 
-      <!-- Menu -->
       <nav class="mt-6 flex-1 overflow-y-auto">
         <ul class="space-y-2 px-2">
           <!-- Users Section -->
@@ -128,7 +126,7 @@ const toggleSidebar = () => {
     <!-- Main Content -->
     <div class="flex-1 flex flex-col text-light-gray">
       <!-- Header -->
-      <header class="bg-gray-100 h-12 px-4 py-1 shadow-md flex flex-row items-center justify-between">
+      <header class="bg-white h-12 px-4 py-1 shadow-md flex flex-row items-center justify-between">
         <button @click="toggleSidebar" class="p-2 rounded-md hover:bg-gray-200 transition-colors">
           <FontAwesomeIcon :icon="faBars" class="text-gray-600 hover:text-tertiary transition-colors" />
         </button>
