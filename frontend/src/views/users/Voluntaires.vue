@@ -4,11 +4,11 @@ import {onMounted, ref} from 'vue'
 import {useAdminApi} from '@/composables/AdminApi.js'
 
 const showPopup = ref(false);
-const hostAgency = ref('Agency A')
-const dutyStation = ref('');
-const firstName = ref('');
-const lastName = ref('');
-const isActive = ref('Yes');
+const hostAgency = ref(null)
+const dutyStation = ref(null);
+const firstName = ref(null);
+const lastName = ref(null);
+const isActive = ref('ALL');
 const agencies = ref([]);
 const volunteers = ref([]);
 
@@ -21,7 +21,10 @@ onMounted(() => {
 })
 
 const search = () => {
-  console.log(search)
+  getVolunteers(firstName.value || null, lastName.value || null, isActive.value, dutyStation.value || null)
+      .then(r => {
+        volunteers.value = r
+      })
 }
 
 const clear = () => {
@@ -86,8 +89,9 @@ const closePopup = () => {
             v-model="isActive"
             class="w-full p-2 border border-gray-300 rounded"
           >
-            <option>Yes</option>
-            <option>No</option>
+            <option value="ALL" selected>All</option>
+            <option value="YES">Yes</option>
+            <option value="NO">No</option>
           </select>
         </div>
       </div>

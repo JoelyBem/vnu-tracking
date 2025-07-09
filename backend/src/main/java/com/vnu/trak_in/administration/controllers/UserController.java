@@ -4,32 +4,33 @@ import com.vnu.trak_in.administration.dto.CreateManagerDTO;
 import com.vnu.trak_in.administration.dto.CreateVoluntaryDTO;
 import com.vnu.trak_in.administration.dto.UserDTO;
 import com.vnu.trak_in.administration.dto.VoluntaryDTO;
+import com.vnu.trak_in.administration.readmodel.volunteer.Filter;
+import com.vnu.trak_in.administration.readmodel.volunteer.IsEnabled;
+import com.vnu.trak_in.administration.readmodel.volunteer.VolunteerFetcher;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Command;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Handler;
 import com.vnu.trak_in.user.entity.Role;
 import com.vnu.trak_in.user.repository.UserRepository;
-import com.vnu.trak_in.user.repository.VoluntaryRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.StreamSupport;
 
 @RestController
 @RequestMapping("/api/admin/user")
 public class UserController {
     private final UserRepository repository;
-    private final VoluntaryRepository volunteerRepository;
+    private final VolunteerFetcher volunteerFetcher;
     private final Handler addVoluntaryHandler;
     private final com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler;
 
-    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler, VoluntaryRepository volunteerRepository) {
+    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler, VolunteerFetcher volunteerFetcher) {
         this.repository = repository;
         this.addVoluntaryHandler = addVoluntaryHandler;
         this.addManagerHandler = addManagerHandler;
-        this.volunteerRepository = volunteerRepository;
+        this.volunteerFetcher = volunteerFetcher;
     }
 
     @GetMapping("/administrators")
@@ -38,8 +39,13 @@ public class UserController {
     }
 
     @GetMapping("/voluntaries")
-    public List<VoluntaryDTO> volunteers() {
-        return this.volunteerRepository.findAll().stream().map(VoluntaryDTO::fromVoluntary).toList();
+    public List<VoluntaryDTO> volunteers(
+            @RequestParam(name = "first_name", required = false)String firstName,
+            @RequestParam(name = "last_name", required = false)String lastName,
+            @RequestParam(name = "is_enabled", required = false)IsEnabled isEnabled,
+            @RequestParam(name = "duty_station", required = false)String dutyStation
+            ) {
+        return this.volunteerFetcher.search(new Filter(firstName, lastName, isEnabled, dutyStation));
     }
 
     @PostMapping("/voluntaries/add")
