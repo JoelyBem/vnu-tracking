@@ -8,7 +8,7 @@ import {
   faCalendarDays,
   faCalendarPlus,
   faBars,
-  faArrowRightFromBracket
+  faArrowRightFromBracket, faBuilding
 } from '@fortawesome/free-solid-svg-icons';
 import UnvLogo from '../assets/img/unv_logo.svg';
 import {useUser} from '@/stores/user.js'
@@ -92,6 +92,19 @@ const toggleSidebar = () => {
             />
             <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Managers</a>
           </li>
+
+          <router-link :to="{name: 'agencies'}" >
+            <li
+                class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                  class="transition-all duration-300 flex-shrink-0"
+                  :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                  :icon="faBuilding"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Agencies</a>
+            </li>
+          </router-link>
 
           <!-- Leave Section -->
           <template v-if="!isSidebarCollapsed">

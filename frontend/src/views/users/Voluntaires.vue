@@ -46,7 +46,7 @@ const closePopup = () => {
 
 <template>
   <div class="w-full min-w-full p-5 font-sans bg-gray-50 relative">
-    <h1 class="text-gray-800 mb-5 text-2xl font-bold">Voluntaires</h1>
+    <h1 class="mb-5">Voluntaires</h1>
     
     <div class="bg-white p-5 rounded-md shadow-sm">
       <div class="flex gap-5 mb-4">
@@ -151,10 +151,7 @@ const closePopup = () => {
     </div>
 
     <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        <AddVolunteer @close="closePopup" />
-      </div>
+      <AddVolunteer @close="closePopup" />
+    </div>
   </div>
 </template>

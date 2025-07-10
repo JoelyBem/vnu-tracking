@@ -1,6 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-100 p-8">
-    <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-md p-8 relative">
+  <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-md p-8 relative">
       <!-- Bouton Fermer -->
       <button 
         @click="$emit('close')"
@@ -11,7 +10,7 @@
         </svg>
       </button>
 
-      <h1 class="text-2xl font-bold mb-8 text-center">Add new voluntary</h1>
+      <h1 class="mb-8 text-center">Add new voluntary</h1>
       
       <div class="flex flex-row gap-8">
         <div class="w-1/2 space-y-6">
@@ -122,7 +121,6 @@
           Submit
         </button>
       </div>
-    </div>
   </div>
 </template>
 

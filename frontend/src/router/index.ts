@@ -4,6 +4,7 @@ import Administrators from '@/views/users/Administrators.vue'
 import Voluntaires from '@/views/users/Voluntaires.vue'
 import Base from '@/layouts/Base.vue'
 import {useUser} from '@/stores/user'
+import Agencies from '@/views/users/Agencies.vue'
 
 const routes = [
     {
@@ -30,6 +31,11 @@ const routes = [
                 path: 'users/voluntaires',
                 name: 'voluntaries',
                 component: Voluntaires,
+            },
+            {
+                path: 'users/agencies',
+                name: 'agencies',
+                component: Agencies,
             },
         ]
     },
