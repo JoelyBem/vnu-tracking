@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import AddVolunteer from '@/components/AddVolunteer.vue'
 import {onMounted, ref} from 'vue'
 import {useAdminApi} from '@/composables/AdminApi.js'
