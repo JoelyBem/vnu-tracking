@@ -1,0 +1,5 @@
+CREATE TABLE agencies (
+    id INTEGER NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) UNIQUE NOT NULL,
+    CONSTRAINT pk_agencies PRIMARY KEY (id)
+)

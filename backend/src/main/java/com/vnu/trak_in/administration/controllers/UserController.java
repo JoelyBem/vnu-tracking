@@ -1,9 +1,12 @@
 package com.vnu.trak_in.administration.controllers;
 
+import com.vnu.trak_in.administration.controllers.requests.AddAgencyRequest;
 import com.vnu.trak_in.administration.dto.CreateManagerDTO;
 import com.vnu.trak_in.administration.dto.CreateVoluntaryDTO;
 import com.vnu.trak_in.administration.dto.UserDTO;
 import com.vnu.trak_in.administration.dto.VoluntaryDTO;
+import com.vnu.trak_in.administration.readmodel.agency.AgencyDTO;
+import com.vnu.trak_in.administration.readmodel.agency.AgencyFetcher;
 import com.vnu.trak_in.administration.readmodel.volunteer.Filter;
 import com.vnu.trak_in.administration.readmodel.volunteer.IsEnabled;
 import com.vnu.trak_in.administration.readmodel.volunteer.VolunteerFetcher;
@@ -25,12 +28,23 @@ public class UserController {
     private final VolunteerFetcher volunteerFetcher;
     private final Handler addVoluntaryHandler;
     private final com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler;
+    private final AgencyFetcher agencyFetcher;
+    private com.vnu.trak_in.agency.usecase.AddAgency.Handler addAgencyHandler;
 
-    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler, VolunteerFetcher volunteerFetcher) {
+    public UserController(
+            UserRepository repository,
+            Handler addVoluntaryHandler,
+            com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler,
+            VolunteerFetcher volunteerFetcher,
+            AgencyFetcher agencyFetcher,
+            com.vnu.trak_in.agency.usecase.AddAgency.Handler addAgencyHandler
+    ) {
         this.repository = repository;
         this.addVoluntaryHandler = addVoluntaryHandler;
         this.addManagerHandler = addManagerHandler;
         this.volunteerFetcher = volunteerFetcher;
+        this.agencyFetcher = agencyFetcher;
+        this.addAgencyHandler = addAgencyHandler;
     }
 
     @GetMapping("/administrators")
@@ -66,6 +80,18 @@ public class UserController {
     public ResponseEntity<Void> addManager(@RequestBody @Valid CreateManagerDTO request) {
         this.addManagerHandler.handle(new com.vnu.trak_in.administration.usecase.addmanager.Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(),
                 request.getIdentificationNumber(), request.getPassword(), request.getHostAgency()));
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @GetMapping("/agencies")
+    public List<AgencyDTO> agencies() {
+        return this.agencyFetcher.all();
+    }
+
+    @PostMapping("/agencies/add")
+    public ResponseEntity<Void> addAgency(@RequestBody @Valid AddAgencyRequest request) {
+        this.addAgencyHandler.handle(new com.vnu.trak_in.agency.usecase.AddAgency.Command(request.getName()));
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
