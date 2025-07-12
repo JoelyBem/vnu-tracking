@@ -3,6 +3,7 @@ import {createWebHistory, createRouter} from 'vue-router';
 import Administrators from '@/views/users/Administrators.vue'
 import Voluntaires from '@/views/users/Voluntaires.vue'
 import Base from '@/layouts/Base.vue'
+import Managers from '@/views/users/Managers.vue'
 
 const routes = [
     { path: '/admin/login', component: Login },
@@ -13,7 +14,11 @@ const routes = [
             {
                 path: 'users/administrators',
                 component: Administrators,
-            }
+            },
+            {
+                path: 'users/managers',
+                component: Managers,
+            },
         ]
     },
     {

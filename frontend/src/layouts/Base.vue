@@ -76,7 +76,14 @@ const setActiveItem = (itemName) => {
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
               :icon="faUser"
             />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
+            <router-link
+              v-if="!isSidebarCollapsed"
+              to="/users/voluntaires"
+              class="ml-3 text-sm"
+            >
+              Voluntaires
+            </router-link>
+
           </li>
           
           <li 
@@ -89,7 +96,14 @@ const setActiveItem = (itemName) => {
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
               :icon="faUserTie"
             />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Managers</a>
+            <router-link
+              v-if="!isSidebarCollapsed"
+              to="/admin/users/managers"
+              class="ml-3 text-sm"
+            >
+              Managers
+            </router-link>
+
           </li>
 
           <!-- Leave Section -->
