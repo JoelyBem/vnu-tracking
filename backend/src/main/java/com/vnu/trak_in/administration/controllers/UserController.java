@@ -1,8 +1,15 @@
 package com.vnu.trak_in.administration.controllers;
 
+import com.vnu.trak_in.administration.controllers.requests.AddAgencyRequest;
 import com.vnu.trak_in.administration.dto.CreateManagerDTO;
 import com.vnu.trak_in.administration.dto.CreateVoluntaryDTO;
 import com.vnu.trak_in.administration.dto.UserDTO;
+import com.vnu.trak_in.administration.dto.VoluntaryDTO;
+import com.vnu.trak_in.administration.readmodel.agency.AgencyDTO;
+import com.vnu.trak_in.administration.readmodel.agency.AgencyFetcher;
+import com.vnu.trak_in.administration.readmodel.volunteer.Filter;
+import com.vnu.trak_in.administration.readmodel.volunteer.IsEnabled;
+import com.vnu.trak_in.administration.readmodel.volunteer.VolunteerFetcher;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Command;
 import com.vnu.trak_in.administration.usecase.addvoluntary.Handler;
 import com.vnu.trak_in.user.entity.Role;
@@ -12,17 +19,32 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin/user")
 public class UserController {
     private final UserRepository repository;
+    private final VolunteerFetcher volunteerFetcher;
     private final Handler addVoluntaryHandler;
     private final com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler;
+    private final AgencyFetcher agencyFetcher;
+    private com.vnu.trak_in.agency.usecase.AddAgency.Handler addAgencyHandler;
 
-    public UserController(UserRepository repository, Handler addVoluntaryHandler, com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler) {
+    public UserController(
+            UserRepository repository,
+            Handler addVoluntaryHandler,
+            com.vnu.trak_in.administration.usecase.addmanager.Handler addManagerHandler,
+            VolunteerFetcher volunteerFetcher,
+            AgencyFetcher agencyFetcher,
+            com.vnu.trak_in.agency.usecase.AddAgency.Handler addAgencyHandler
+    ) {
         this.repository = repository;
         this.addVoluntaryHandler = addVoluntaryHandler;
         this.addManagerHandler = addManagerHandler;
+        this.volunteerFetcher = volunteerFetcher;
+        this.agencyFetcher = agencyFetcher;
+        this.addAgencyHandler = addAgencyHandler;
     }
 
     @GetMapping("/administrators")
@@ -31,8 +53,13 @@ public class UserController {
     }
 
     @GetMapping("/voluntaries")
-    public Iterable<UserDTO> voluntaries() {
-        return UserDTO.fromUsers(this.repository.findByAuthority(Role.VOLUNTARY.name));
+    public List<VoluntaryDTO> volunteers(
+            @RequestParam(name = "first_name", required = false)String firstName,
+            @RequestParam(name = "last_name", required = false)String lastName,
+            @RequestParam(name = "is_enabled", required = false)IsEnabled isEnabled,
+            @RequestParam(name = "duty_station", required = false)String dutyStation
+            ) {
+        return this.volunteerFetcher.search(new Filter(firstName, lastName, isEnabled, dutyStation));
     }
 
     @PostMapping("/voluntaries/add")
@@ -53,6 +80,18 @@ public class UserController {
     public ResponseEntity<Void> addManager(@RequestBody @Valid CreateManagerDTO request) {
         this.addManagerHandler.handle(new com.vnu.trak_in.administration.usecase.addmanager.Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(),
                 request.getIdentificationNumber(), request.getPassword(), request.getHostAgency()));
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @GetMapping("/agencies")
+    public List<AgencyDTO> agencies() {
+        return this.agencyFetcher.all();
+    }
+
+    @PostMapping("/agencies/add")
+    public ResponseEntity<Void> addAgency(@RequestBody @Valid AddAgencyRequest request) {
+        this.addAgencyHandler.handle(new com.vnu.trak_in.agency.usecase.AddAgency.Command(request.getName()));
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

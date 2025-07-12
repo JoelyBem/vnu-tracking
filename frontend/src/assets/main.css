@@ -11,7 +11,8 @@
     --color-light-blue: #CEE6F2;
     --color-tertiary: #E85D30;
     --color-secondary: #F6F7F9;
-    --color-gray-100:#f9fafb;
+    --color-gray-100: #f9fafb;
+    --color-gray-50: #f9fafb;
     --color-blue-500: #3b82f6;
     --text-primary: 32px;
     --font-weight-primary: 450;
@@ -19,18 +20,20 @@
 .bg-blue-500 {
   background-color: #3b82f6 ;
 }
-.bg-gray-50 {
-  background-color: #f9fafb;
-}
 
 @layer components {
     h1 {
-        @apply text-primary;
-        @apply font-primary;
+        @apply font-bold;
+        @apply text-2xl;
     }
 
     input {
         background-color: rgb(255, 255, 255);
         height: 35px;
+    }
+
+    a.router-link-active > li {
+        @apply bg-tertiary;
+        @apply rounded-lg;
     }
 }

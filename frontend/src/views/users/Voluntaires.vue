@@ -1,58 +1,52 @@
-<script>
-import Popup from '@/views/users/NewVoluntaires.vue'
+<script setup lang="ts">
+import AddVolunteer from '@/components/AddVolunteer.vue'
+import {onMounted, ref} from 'vue'
+import {useAdminApi} from '@/composables/AdminApi.js'
 
-export default {
-  components: {
-    Popup,
-  },
-  data() {
-    return {
-      showPopup: false,
-      hostAgency: 'Agency A',
-      dutyStation: '',
-      firstName: '',
-      lastName: '',
-      isActive: 'Yes',
-      agencies: ['Agency A', 'Agency B', 'Agency C', 'Agency D', 'Agency E', 'Agency F', 'Agency G', 'Agency H'],
-      volunteers: [
-        { name: 'John Doe', id: '123456', sex: 'Male', hostAgency: 'Agency A', dutyStation: 'Agency A' },
-        { name: 'Bob Johnson', id: '789012', sex: 'Male', hostAgency: 'Agency C', dutyStation: 'Agency C' },
-        { name: 'Alice Smith', id: '654321', sex: 'Female', hostAgency: 'Agency B', dutyStation: 'Agency B' },
-        { name: 'Noah Wilson', id: '901234', sex: 'Male', hostAgency: 'Agency E', dutyStation: 'Agency E' },
-        { name: 'Emma Brown', id: '345678', sex: 'Female', hostAgency: 'Agency D', dutyStation: 'Agency D' },
-        { name: 'Liam Martinez', id: '135790', sex: 'Male', hostAgency: 'Agency G', dutyStation: 'Agency G' },
-        { name: 'Olivia Garcia', id: '567890', sex: 'Female', hostAgency: 'Agency F', dutyStation: 'Agency F' },
-        { name: 'Sophia', id: '246801', sex: 'Female', hostAgency: 'Agency H', dutyStation: 'Agency H' }
-      ]
-    }
-  },
-  methods: {
-    search() {
-      console.log('Search clicked');
-    },
-    clear() {
-      this.hostAgency = 'Agency A';
-      this.dutyStation = '';
-      this.firstName = '';
-      this.lastName = '';
-      this.isActive = 'Yes';
-      console.log('Clear clicked');
-    },
-    openPopup() {
-      this.showPopup = true;
-      document.body.style.overflow = 'hidden';
-    },
-    closePopup() {
-      this.showPopup = false;
-      document.body.style.overflow = '';
-    }
-  }
+const showPopup = ref(false);
+const hostAgency = ref(null)
+const dutyStation = ref(null);
+const firstName = ref(null);
+const lastName = ref(null);
+const isActive = ref('ALL');
+const agencies = ref([]);
+const volunteers = ref([]);
+
+const { getVolunteers } = useAdminApi()
+
+onMounted(() => {
+  getVolunteers().then(r => {
+    volunteers.value = r
+  })
+})
+
+const search = () => {
+  getVolunteers(firstName.value || null, lastName.value || null, isActive.value, dutyStation.value || null)
+      .then(r => {
+        volunteers.value = r
+      })
 }
+
+const clear = () => {
+  firstName.value = null
+  lastName.value = null
+  isActive.value = 'ALL'
+  dutyStation.value = null
+}
+
+const openPopup = () => {
+  showPopup.value = true;
+}
+
+const closePopup = () => {
+  showPopup.value = false;
+}
+
 </script>
 
 <template>
   <div class="w-full min-w-full p-5 font-sans bg-gray-50 relative">
-    <h1 class="text-gray-800 mb-5 text-2xl font-bold">Voluntaires</h1>
+    <h1 class="mb-5">Voluntaires</h1>
     
     <div class="bg-white p-5 rounded-md shadow-sm">
       <div class="flex gap-5 mb-4">
@@ -98,8 +92,9 @@ export default {
             v-model="isActive"
             class="w-full p-2 border border-gray-300 rounded"
           >
-            <option>Yes</option>
-            <option>No</option>
+            <option value="ALL" selected>All</option>
+            <option value="YES">Yes</option>
+            <option value="NO">No</option>
           </select>
         </div>
       </div>
@@ -130,8 +125,9 @@ export default {
       <table class="w-full mt-5 border-collapse">
         <thead>
           <tr>
-            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Name</th>
-            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">ID</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Identification Number</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">First name</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Last name</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Sex</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Host Agency</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Duty Station</th>
@@ -143,8 +139,9 @@ export default {
             :key="volunteer.id" 
             :class="index % 2 === 0 ? 'bg-bleu-light' : 'bg-gray-50'"
           >
-            <td class="p-3 border-b border-gray-300">{{ volunteer.name }}</td>
-            <td class="p-3 border-b border-gray-300">{{ volunteer.id }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.identificationNumber }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.firstName }}</td>
+            <td class="p-3 border-b border-gray-300">{{ volunteer.lastName }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.sex }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.hostAgency }}</td>
             <td class="p-3 border-b border-gray-300">{{ volunteer.dutyStation }}</td>
@@ -153,8 +150,14 @@ export default {
       </table>
     </div>
 
+<<<<<<< HEAD
     <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center">
         <Popup @close="closePopup" />
       </div>
+=======
+    <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75">
+      <AddVolunteer @close="closePopup" />
+    </div>
+>>>>>>> master
   </div>
 </template>

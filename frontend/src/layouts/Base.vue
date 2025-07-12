@@ -8,22 +8,27 @@ import {
   faCalendarDays,
   faCalendarPlus,
   faBars,
-  faArrowRightFromBracket
+  faArrowRightFromBracket, faBuilding
 } from '@fortawesome/free-solid-svg-icons';
 import UnvLogo from '../assets/img/unv_logo.svg';
+import {useUser} from '@/stores/user.js'
+import router from '@/router/index.js'
+
+const userStore = useUser()
+
+function logout() {
+  userStore.logout()
+  router.push('/admin/login')
+}
 
 const isSidebarCollapsed = ref(false);
 const areIconsExpanded = ref(false);
-const activeMenuItem = ref(null);
 
 const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value;
   areIconsExpanded.value = !areIconsExpanded.value;
 };
 
-const setActiveItem = (itemName) => {
-  activeMenuItem.value = itemName;
-};
 </script>
 
 <template>
@@ -33,7 +38,6 @@ const setActiveItem = (itemName) => {
       class="relative inset-y-0 left-0 bg-light-blue text-black transition-all duration-300 ease-in-out flex flex-col"
       :class="isSidebarCollapsed ? 'w-20' : 'w-64'"
     >
-      <!-- Logo -->
       <div class="py-4 flex flex-col items-center">
         <template v-if="!isSidebarCollapsed">
           <h2 class="w-36 h-8 rounded-2xl bg-tertiary text-lg font-primary text-center">UNV Tracking</h2>
@@ -45,13 +49,38 @@ const setActiveItem = (itemName) => {
         </template>
       </div>
 
-      <!-- Menu -->
       <nav class="mt-6 flex-1 overflow-y-auto">
         <ul class="space-y-2 px-2">
           <!-- Users Section -->
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
+
+          <router-link :to="{name: 'administrators'}" >
+            <li
+              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUserGear"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Administrators</a>
+            </li>
+          </router-link>
+
+          <router-link :to="{name: 'voluntaries'}" >
+            <li
+              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUser"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
+            </li>
+          </router-link>
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
@@ -106,6 +135,19 @@ const setActiveItem = (itemName) => {
 
           </li>
 
+          <router-link :to="{name: 'agencies'}" >
+            <li
+                class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
+            >
+              <FontAwesomeIcon
+                  class="transition-all duration-300 flex-shrink-0"
+                  :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                  :icon="faBuilding"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Agencies</a>
+            </li>
+          </router-link>
+
           <!-- Leave Section -->
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-6 text-sm uppercase tracking-wider">Leave</li>
@@ -113,8 +155,6 @@ const setActiveItem = (itemName) => {
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'history'}"
-            @click="setActiveItem('history')"
           >
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
@@ -126,8 +166,6 @@ const setActiveItem = (itemName) => {
           
           <li 
             class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'pending'}"
-            @click="setActiveItem('pending')"
           >
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
@@ -143,17 +181,17 @@ const setActiveItem = (itemName) => {
     <!-- Main Content -->
     <div class="flex-1 flex flex-col text-light-gray">
       <!-- Header -->
-      <header class="bg-gray-100 h-12 px-4 py-1 shadow-md flex flex-row items-center justify-between">
+      <header class="bg-white h-12 px-4 py-1 shadow-md flex flex-row items-center justify-between">
         <button @click="toggleSidebar" class="p-2 rounded-md hover:bg-gray-200 transition-colors">
           <FontAwesomeIcon :icon="faBars" class="text-gray-600 hover:text-tertiary transition-colors" />
         </button>
         <div class="h-full">
           <img class="h-full" alt="UNV logo" :src="UnvLogo" />
         </div>
-        <div class="mr-5 flex items-center">
-          <span class="underline text-sm">joelyrasolofondranohatra@gmail.com</span>
-          <button class="ml-3 p-1 rounded-md hover:bg-gray-200 transition-colors">
-            <FontAwesomeIcon :icon="faArrowRightFromBracket" class="text-gray-600 hover:text-tertiary" />
+        <div class="mr-5">
+          <span class="underline">joelyrasolofondranohatra@gmail.com</span>
+          <button class="ml-2">
+            <FontAwesomeIcon @click="logout" :icon="faArrowRightFromBracket" />
           </button>
         </div>
       </header>
