@@ -1,6 +1,8 @@
 package com.vnu.trak_in.administration.usecase.addvoluntary;
 
 import com.vnu.trak_in.EventPublisher;
+import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.agency.repository.AgencyRepository;
 import com.vnu.trak_in.exception.DuplicateEntityException;
 import com.vnu.trak_in.exception.EntityNotFoundException;
 import com.vnu.trak_in.administration.service.UserFactory;
@@ -17,13 +19,22 @@ public class Handler {
     private final UserRepository userRepository;
     private final ManagerRepository managerRepository;
     private final VoluntaryRepository voluntaryRepository;
+    private AgencyRepository agencyRepository;
     private final UserFactory userFactory;
     private final EventPublisher eventPublisher;
 
-    public Handler (UserRepository userRepository, ManagerRepository managerRepository, VoluntaryRepository voluntaryRepository, UserFactory userFactory, EventPublisher eventPublisher) {
+    public Handler (
+            UserRepository userRepository,
+            ManagerRepository managerRepository,
+            VoluntaryRepository voluntaryRepository,
+            AgencyRepository agencyRepository,
+            UserFactory userFactory,
+            EventPublisher eventPublisher
+    ) {
         this.userRepository = userRepository;
         this.managerRepository = managerRepository;
         this.voluntaryRepository = voluntaryRepository;
+        this.agencyRepository = agencyRepository;
         this.userFactory = userFactory;
         this.eventPublisher = eventPublisher;
     }
@@ -39,10 +50,11 @@ public class Handler {
         }
 
         Manager manager = this.managerRepository.findById(command.managerId()).orElseThrow(() -> new EntityNotFoundException("Manager not found."));
+        Agency agency = this.agencyRepository.findById(command.hostAgencyId()).orElseThrow(() -> new EntityNotFoundException("Agency not found."));
 
         Voluntary voluntary = this.userFactory.makeVoluntary(command.firstName(), command.lastName(), command.userName(), command.sex(), command.identificationNumber(),
                 command.password(), command.regionalUnit(), command.eodDate(), command.contractDuration(), command.dutyStation(), command.eodAtDutyStation(),
-                command.hostAgency(), command.placeOfHomeLeave(), manager);
+                agency, command.placeOfHomeLeave(), manager);
 
         this.voluntaryRepository.save(voluntary);
         System.out.println("Initializing remaining leaves.");

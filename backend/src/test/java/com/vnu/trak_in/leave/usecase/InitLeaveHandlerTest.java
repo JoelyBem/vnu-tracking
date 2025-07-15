@@ -1,6 +1,8 @@
 package com.vnu.trak_in.leave.usecase;
 
 import com.github.javafaker.Faker;
+import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.builder.AgencyBuilder;
 import com.vnu.trak_in.builder.ManagerBuilder;
 import com.vnu.trak_in.builder.VoluntaryBuilder;
 import com.vnu.trak_in.exception.EntityNotFoundException;
@@ -45,12 +47,12 @@ public class InitLeaveHandlerTest {
     @Test
     public void givenVoluntary_whenHandling_thenRemainingLeaveBuilt() {
         Integer identificationNumber = this.faker.number().randomDigit();
-        String hostAgency = "UNICEF";
-        Manager manager = ManagerBuilder.getInstance().withHostAgency(hostAgency).build();
+        Agency agency = AgencyBuilder.instance().build();
+        Manager manager = ManagerBuilder.getInstance().withHostAgency(agency.getName()).build();
         this.managerRepository.save(manager);
         Voluntary voluntary = VoluntaryBuilder.instance()
                 .withManager(manager)
-                .withHostAgency(hostAgency)
+                .withHostAgency(agency)
                 .withIdentificationNumber(identificationNumber)
                 .build();
         this.voluntaryRepository.save(voluntary);

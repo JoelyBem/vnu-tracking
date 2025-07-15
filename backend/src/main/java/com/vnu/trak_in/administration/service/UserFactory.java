@@ -1,5 +1,6 @@
 package com.vnu.trak_in.administration.service;
 
+import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.user.entity.*;
 import com.vnu.trak_in.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class UserFactory {
         return new Administrator(this.userRepository.getNextSequenceValue(), firstName, lastName, userName, sex, identificationNumber, password);
     }
 
-    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
+    public Voluntary makeVoluntary(String firstName, String lastName, String userName, Sex sex, Integer identificationNumber, String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, Agency hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);

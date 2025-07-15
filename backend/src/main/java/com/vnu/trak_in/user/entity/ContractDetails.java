@@ -1,5 +1,6 @@
 package com.vnu.trak_in.user.entity;
 
+import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.exception.ManagerNotValidException;
 import jakarta.persistence.*;
@@ -27,19 +28,20 @@ public class ContractDetails {
     private LocalDate eodAtDutyStation;
 
     @Column(nullable = false)
-    private String hostAgency;
-
-    @Column(nullable = false)
     private String placeOfHomeLeave;
 
     @ManyToOne
     @JoinColumn(name = "manager_id", nullable = false)
     private Manager manager;
 
+    @ManyToOne
+    @JoinColumn(name = "agency_id", nullable = false)
+    private Agency hostAgency;
+
     public ContractDetails() {
     }
 
-    public ContractDetails(String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
+    public ContractDetails(String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, Agency hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);
@@ -63,18 +65,13 @@ public class ContractDetails {
         this.eodAtDutyStation = eodAtDutyStation;
         this.hostAgency = hostAgency;
         this.placeOfHomeLeave = placeOfHomeLeave;
-        if (!Objects.equals(manager.getHostAgency(), this.hostAgency)) {
+        if (!Objects.equals(manager.getHostAgency(), this.hostAgency.getName())) {
             throw new ManagerNotValidException("Manager and user should have the same host agency.");
         }
         this.manager = manager;
     }
 
-    public ContractDetails(String hostAgency) {
-        Objects.requireNonNull(hostAgency);
-        this.hostAgency = hostAgency;
-    }
-
-    public String getHostAgency() {
+    public Agency getHostAgency() {
         return this.hostAgency;
     }
 
