@@ -66,7 +66,7 @@ public class UserController {
     public ResponseEntity<Void> addVoluntary(@RequestBody @Valid CreateVoluntaryDTO request) {
         this.addVoluntaryHandler.handle(new Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(), request.getIdentificationNumber(),
                 request.getPassword(), request.getRegionalUnit(), request.getEodDate(), request.getContractDuration(), request.getDutyStation(),
-                request.getEodAtDutyStation(), request.getHostAgency(), request.getPlaceOfHomeLeave(), request.getManagerId()));
+                request.getEodAtDutyStation(), request.getHostAgencyId(), request.getPlaceOfHomeLeave(), request.getManagerId()));
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
