@@ -1,10 +1,13 @@
 import axios from '@/api/axios'
 import Voluntary from '@/assets/js/Voluntary'
 import Agency from '@/assets/js/Agency'
+import Managers from '@/assets/js/Manager'
 
 const GET_VOLUNTEERS = '/admin/user/voluntaries'
 const GET_AGENCIES = '/admin/user/agencies'
 const ADD_AGENCY = '/admin/user/agencies/add'
+const GET_MANAGERS = '/admin/user/managers'
+const ADD_MANAGER = '/admin/user/managers/add';
 
 export function useAdminApi() {
     async function getVolunteers(firstName: string|null = null, lastName: string|null = null, isEnabled: string|null = 'ALL', dutyStation: string|null = null): Promise<List<Voluntary>> {
@@ -31,5 +34,42 @@ export function useAdminApi() {
         })
     }
 
-    return { getVolunteers, getAgencies, addAgency }
+    async function getManagers( firstName: string | null = null, lastName: string | null = null, isEnabled: string | null = 'ALL', hostAgency: string | null = null): Promise<List<Manager>> {
+        const response = await axios.get(GET_MANAGERS, {
+            params: {
+            first_name: firstName,
+            last_name: lastName,
+            is_enabled: isEnabled,
+            host_agency: hostAgency,
+            },
+        });
+
+        return Managers.parse(response.data);
+    }
+
+    
+
+    async function addManager(data: {
+        firstName: string;
+        lastName: string;
+        userName: string;
+        sex: string;
+        identificationNumber: number;
+        password: string;
+        hostAgency: string;
+    }) {
+    await axios.post(ADD_MANAGER, {
+            first_name: data.firstName,
+            last_name: data.lastName,
+            user_name: data.userName,
+            sex: data.sex,
+            identification_number: data.identificationNumber,
+            password: data.password,
+            host_agency: data.hostAgency,
+    });
+    }
+
+
+
+    return { getVolunteers, getAgencies, addAgency ,getManagers , addManager}
 }

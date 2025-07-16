@@ -150,14 +150,8 @@ const closePopup = () => {
       </table>
     </div>
 
-<<<<<<< HEAD
-    <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center">
-        <Popup @close="closePopup" />
-      </div>
-=======
     <div v-if="showPopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75">
       <AddVolunteer @close="closePopup" />
     </div>
->>>>>>> master
   </div>
 </template>

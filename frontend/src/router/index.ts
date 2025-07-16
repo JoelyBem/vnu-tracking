@@ -31,6 +31,8 @@ const routes = [
             {
                 path: 'users/managers',
                 component: Managers,
+            },
+            {
                 path: 'users/voluntaires',
                 name: 'voluntaries',
                 component: Voluntaires,

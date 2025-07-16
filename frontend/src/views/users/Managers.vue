@@ -1,157 +1,146 @@
-<script>
-import Popup from '@/views/users/NewManagers.vue'
+<script setup>
+import AddManagers from '@/components/AddManagers.vue'
+import ButtonAdd from '@/components/ButtonAdd.vue'
+import { useAdminApi } from '@/composables/AdminApi'
+import { ref, onMounted } from 'vue'
+import { toast } from 'vue3-toastify'
 
-export default {
-  components: {
-    Popup,
-  },
-  data() {
-    return {
-      showPopup: false,
-      hostAgency: 'Agency A',
-      firstName: '',
-      lastName: '',
-      isActive: 'Yes',
-      agencies: ['Agency A', 'Agency B', 'Agency C', 'Agency D', 'Agency E', 'Agency F', 'Agency G', 'Agency H'],
-      volunteers: [
-        { name: 'John Doe', id: '123456', sex: 'Male', hostAgency: 'Agency A'},
-        { name: 'Bob Johnson', id: '789012', sex: 'Male', hostAgency: 'Agency C'},
-        { name: 'Alice Smith', id: '654321', sex: 'Female', hostAgency: 'Agency B'},
-        { name: 'Noah Wilson', id: '901234', sex: 'Male', hostAgency: 'Agency E'},
-        { name: 'Emma Brown', id: '345678', sex: 'Female', hostAgency: 'Agency D' },
-        { name: 'Liam Martinez', id: '135790', sex: 'Male', hostAgency: 'Agency G' },
-        { name: 'Olivia Garcia', id: '567890', sex: 'Female', hostAgency: 'Agency F' },
-        { name: 'Sophia', id: '246801', sex: 'Female', hostAgency: 'Agency H'}
-      ]
-    }
-  },
-  methods: {
-    search() {
-      console.log('Search clicked');
-    },
-    clear() {
-      this.hostAgency = 'Agency A';
-      this.firstName = '';
-      this.lastName = '';
-      this.isActive = 'Yes';
-      console.log('Clear clicked');
-    },
-    openPopup() {
-      this.showPopup = true;
-      document.body.style.overflow = 'hidden';
-    },
-    closePopup() {
-      this.showPopup = false;
-      document.body.style.overflow = '';
-    }
-  }
+const showModal = ref(false)
+const managers = ref([])
+const agencies = ref([])
+
+const hostAgency = ref('')
+const identificationNumber = ref('')
+const username = ref('')
+const firstName = ref('')
+const lastName = ref('')
+const isActive = ref('Yes')
+
+const { getManagers, getAgencies } = useAdminApi()
+
+const openModal = () => showModal.value = true
+const closeModal = () => {
+  showModal.value = false
+  refreshManagers()
+}
+
+const refreshManagers = () => {
+  getManagers().then(r => {
+    managers.value = r
+  }).catch(e => {
+    toast.error("Erreur lors du chargement des managers : " + e.message)
+  })
+}
+
+const refreshAgencies = () => {
+  getAgencies().then(r => {
+    agencies.value = r
+  }).catch(e => {
+    toast.error("Erreur lors du chargement des agences : " + e.message)
+  })
+}
+
+onMounted(() => {
+  refreshManagers()
+  refreshAgencies()
+})
+
+const search = () => {
+  
+}
+
+const clear = () => {
+  hostAgency.value = ''
+  identificationNumber.value = ''
+  username.value = ''
+  firstName.value = ''
+  lastName.value = ''
+  isActive.value = 'Yes'
+  refreshManagers()
 }
 </script>
 
 <template>
   <div class="w-full min-w-full p-5 font-sans bg-gray-50 relative">
     <h1 class="text-gray-800 mb-5 text-2xl font-bold">Managers</h1>
-    
+
     <div class="bg-white p-5 rounded-md shadow-sm">
+
       <div class="flex gap-5 mb-4">
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Host Agency</label>
-          <select 
-            v-model="hostAgency"
-            class="w-full p-2 border border-gray-300 rounded"
-          >
-            <option v-for="agency in agencies" :key="agency" :value="agency">{{ agency }}</option>
+          <select v-model="hostAgency" class="w-full p-2 border border-gray-300 rounded">
+            <option value="">All</option>
+            <option v-for="agency in agencies" :key="agency.id" :value="agency.name">
+              {{ agency.name }}
+            </option>
           </select>
         </div>
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Identification Number</label>
-          <input 
-            v-model="dutyStation" 
-            type="text"
-            class="w-full p-2 border border-gray-300 rounded"
-          >
+          <input v-model="identificationNumber" type="text" class="w-full p-2 border border-gray-300 rounded" />
+        </div>
+        <div class="flex-1 max-w-[300px]">
+          <label class="block mb-1 font-bold">Username</label>
+          <input v-model="username" type="text" class="w-full p-2 border border-gray-300 rounded" />
         </div>
       </div>
-      
+
       <div class="flex gap-5 mb-4">
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">First Name</label>
-          <input 
-            v-model="firstName" 
-            type="text"
-            class="w-full p-2 border border-gray-300 rounded"
-          >
+          <input v-model="firstName" type="text" class="w-full p-2 border border-gray-300 rounded" />
         </div>
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Last Name</label>
-          <input 
-            v-model="lastName" 
-            type="text"
-            class="w-full p-2 border border-gray-300 rounded"
-          >
+          <input v-model="lastName" type="text" class="w-full p-2 border border-gray-300 rounded" />
         </div>
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Is Active</label>
-          <select 
-            v-model="isActive"
-            class="w-full p-2 border border-gray-300 rounded"
-          >
+          <select v-model="isActive" class="w-full p-2 border border-gray-300 rounded">
             <option>Yes</option>
             <option>No</option>
           </select>
         </div>
       </div>
-      
+
       <div class="my-5 flex justify-between">
         <div>
-          <button 
-            @click="search" 
-            class="bg-black-01 text-white px-6 py-0.5 rounded mr-2.5"
-          >
+          <button @click="search" class="bg-black-01 text-white px-6 py-0.5 rounded mr-2.5">
             Search
           </button>
-          <button 
-            @click="clear" 
-            class="bg-blue-01 text-white px-8 py-0.5 rounded"
-          >
+          <button @click="clear" class="bg-blue-01 text-white px-8 py-0.5 rounded">
             Clear
           </button>
         </div>
-        <button 
-          @click="openPopup" 
-          class="bg-green-01 text-white px-10 py-0.5 rounded"
-        >
-          Add
-        </button>
+        <ButtonAdd @open="openModal">Add</ButtonAdd>
       </div>
-      
+
       <table class="w-full mt-5 border-collapse">
         <thead>
           <tr>
-            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Name</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">ID</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Name</th>
+            <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Username</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Sex</th>
             <th class="p-3 text-left bg-gray-100 border-b border-gray-300">Host Agency</th>
           </tr>
         </thead>
         <tbody>
-          <tr 
-            v-for="(volunteer, index) in volunteers" 
-            :key="volunteer.id" 
-            :class="index % 2 === 0 ? 'bg-bleu-light' : 'bg-gray-50'"
-          >
-            <td class="p-3 border-b border-gray-300">{{ volunteer.name }}</td>
-            <td class="p-3 border-b border-gray-300">{{ volunteer.id }}</td>
-            <td class="p-3 border-b border-gray-300">{{ volunteer.sex }}</td>
-            <td class="p-3 border-b border-gray-300">{{ volunteer.hostAgency }}</td>
+          <tr v-for="(manager, index) in managers" :key="manager.identificationNumber"
+              :class="index % 2 === 0 ? 'bg-bleu-light' : 'bg-gray-50'">
+            <td class="p-3 border-b border-gray-300">{{ manager.identificationNumber }}</td>
+            <td class="p-3 border-b border-gray-300">{{ manager.firstName }} {{ manager.lastName }}</td>
+            <td class="p-3 border-b border-gray-300">{{ manager.userName }}</td>
+            <td class="p-3 border-b border-gray-300">{{ manager.sex }}</td>
+            <td class="p-3 border-b border-gray-300">{{ manager.hostAgency }}</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div v-if="showPopup" class="fixed inset-0 z-50 flex items-start justify-center mt-20">
-        <Popup @close="closePopup" />
+    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75">
+      <AddManagers @close="closeModal" />
     </div>
   </div>
 </template>
-
