@@ -34,18 +34,19 @@ export function useAdminApi() {
         })
     }
 
-    async function getManagers( firstName: string | null = null, lastName: string | null = null, isEnabled: string | null = 'ALL', hostAgency: string | null = null): Promise<List<Manager>> {
-        const response = await axios.get(GET_MANAGERS, {
-            params: {
-            first_name: firstName,
-            last_name: lastName,
-            is_enabled: isEnabled,
-            host_agency: hostAgency,
-            },
-        });
+    async function getManagers(firstName: string = '',lastName: string = '',isEnabled: string = 'ALL',hostAgency: string = ''): Promise<List<Manager>> {
+    const response = await axios.get(GET_MANAGERS, {
+        params: {
+        first_name: firstName,
+        last_name: lastName,
+        is_enabled: isEnabled,
+        host_agency: hostAgency,
+        },
+    });
 
-        return Manager.parse(response.data);
+    return Manager.parse(response.data);
     }
+
 
     
 

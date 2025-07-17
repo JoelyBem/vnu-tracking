@@ -1,5 +1,5 @@
 <script setup>
-import AddManagers from '@/components/AddManagers.vue'
+import AddManagers from '@/components/AddManager.vue'
 import ButtonAdd from '@/components/ButtonAdd.vue'
 import { useAdminApi } from '@/composables/AdminApi'
 import { ref, onMounted } from 'vue'
@@ -36,7 +36,7 @@ const refreshAgencies = () => {
   getAgencies().then(r => {
     agencies.value = r
   }).catch(e => {
-    toast.error("Erreur lors du chargement des agences : " + e.message)
+    toast.error("An error occurred while loading agencies : " + e.message)
   })
 }
 

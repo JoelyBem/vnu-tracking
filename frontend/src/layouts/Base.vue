@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import {
   faUserGear,
@@ -8,17 +9,18 @@ import {
   faCalendarDays,
   faCalendarPlus,
   faBars,
-  faArrowRightFromBracket, faBuilding
+  faArrowRightFromBracket,
+  faBuilding
 } from '@fortawesome/free-solid-svg-icons';
 import UnvLogo from '../assets/img/unv_logo.svg';
-import {useUser} from '@/stores/user.js'
-import router from '@/router/index.js'
+import { useUser } from '@/stores/user.js';
+import router from '@/router/index.js';
 
-const userStore = useUser()
+const userStore = useUser();
 
 function logout() {
-  userStore.logout()
-  router.push('/admin/login')
+  userStore.logout();
+  router.push('/admin/login');
 }
 
 const isSidebarCollapsed = ref(false);
@@ -28,6 +30,17 @@ const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value;
   areIconsExpanded.value = !areIconsExpanded.value;
 };
+
+const activeMenuItem = ref('');
+const route = useRoute();
+
+const setActiveItem = (item) => {
+  activeMenuItem.value = item;
+};
+
+onMounted(() => {
+  activeMenuItem.value = route.name;
+});
 
 </script>
 
@@ -51,7 +64,6 @@ const toggleSidebar = () => {
 
       <nav class="mt-6 flex-1 overflow-y-auto">
         <ul class="space-y-2 px-2">
-          <!-- Users Section -->
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
