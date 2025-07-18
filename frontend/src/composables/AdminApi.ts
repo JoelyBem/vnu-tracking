@@ -1,7 +1,7 @@
 import axios from '@/api/axios'
 import Voluntary from '@/assets/js/Voluntary'
 import Agency from '@/assets/js/Agency'
-import Managers from '@/assets/js/Manager'
+import Manager from '@/assets/js/Manager'
 
 const GET_VOLUNTEERS = '/admin/user/voluntaries'
 const GET_AGENCIES = '/admin/user/agencies'
@@ -44,11 +44,12 @@ export function useAdminApi() {
             },
         });
 
-        return Managers.parse(response.data);
+        return Manager.parse(response.data);
     }
 
     
 
+<<<<<<< HEAD
     async function addManager(data: {
         firstName: string;
         lastName: string;
@@ -67,7 +68,20 @@ export function useAdminApi() {
             password: data.password,
             host_agency: data.hostAgency,
     });
+=======
+    async function addManager(firstName: string,lastName: string,userName: string,sex: string,identificationNumber: number,password: string,hostAgency: string) {
+        await axios.post(ADD_MANAGER, {
+            first_name: firstName,
+            last_name: lastName,
+            user_name: userName,
+            sex: sex,
+            identification_number: identificationNumber,
+            password: password,
+            host_agency: hostAgency,
+        });
+>>>>>>> 4a25645 (resolved conflict)
     }
+
 
 
 

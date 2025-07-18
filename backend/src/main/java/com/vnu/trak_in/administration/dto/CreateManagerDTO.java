@@ -38,7 +38,6 @@ public final class CreateManagerDTO {
         this.hostAgency = hostAgency;
     }
 
-
     public String getFirstName() {
         return firstName;
     }

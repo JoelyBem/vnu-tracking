@@ -28,7 +28,7 @@ const refreshManagers = () => {
   getManagers().then(r => {
     managers.value = r
   }).catch(e => {
-    toast.error("Erreur lors du chargement des managers : " + e.message)
+    toast.error("An error occurred while loading the managers : " + e.message)
   })
 }
 

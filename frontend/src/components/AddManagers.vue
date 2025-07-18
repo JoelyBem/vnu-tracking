@@ -17,18 +17,19 @@ const form = ref({
 })
 
 const submit = () => {
-  addManager({
-    firstName: form.value.firstName,
-    lastName: form.value.lastName,
-    userName: form.value.username,
-    sex: form.value.sex,
-    password: form.value.password,
-    identificationNumber: Number(form.value.idNumber),
-    hostAgency: form.value.hostAgency
-  })
+  addManager(
+    form.value.firstName,
+    form.value.lastName,
+    form.value.username,
+    form.value.sex,
+    Number(form.value.idNumber),
+    form.value.password,
+    form.value.hostAgency
+  )
     .then(() => toast.success("Manager added with success."))
     .catch((e) => toast.error(e.message))
 }
+
 </script>
 
 <template>
