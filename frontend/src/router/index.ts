@@ -30,6 +30,7 @@ const routes = [
             },
             {
                 path: 'users/managers',
+                name: 'managers',
                 component: Managers,
             },
             {

@@ -1,6 +1,5 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { ref } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import {
   faUserGear,
@@ -30,18 +29,6 @@ const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value;
   areIconsExpanded.value = !areIconsExpanded.value;
 };
-
-const activeMenuItem = ref('');
-const route = useRoute();
-
-const setActiveItem = (item) => {
-  activeMenuItem.value = item;
-};
-
-onMounted(() => {
-  activeMenuItem.value = route.name;
-});
-
 </script>
 
 <template>
@@ -56,7 +43,7 @@ onMounted(() => {
           <h2 class="w-36 h-8 rounded-2xl bg-tertiary text-lg font-primary text-center">UNV Tracking</h2>
         </template>
         <template v-else>
-          <div class="w-10 h-10 rounded-2xl bg-tertiary flex items-center justify-center ">
+          <div class="w-10 h-10 rounded-2xl bg-tertiary flex items-center justify-center">
             <span class="text-black font-bold text-lg">V</span>
           </div>
         </template>
@@ -64,14 +51,13 @@ onMounted(() => {
 
       <nav class="mt-6 flex-1 overflow-y-auto">
         <ul class="space-y-2 px-2">
+          <!-- Users Section -->
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
 
-          <router-link :to="{name: 'administrators'}" >
-            <li
-              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'administrators' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
                 class="transition-all duration-300 flex-shrink-0"
                 :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -81,10 +67,8 @@ onMounted(() => {
             </li>
           </router-link>
 
-          <router-link :to="{name: 'voluntaries'}" >
-            <li
-              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'voluntaries' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
                 class="transition-all duration-300 flex-shrink-0"
                 :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -93,68 +77,24 @@ onMounted(() => {
               <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
             </li>
           </router-link>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'administrators'}"
-            @click="setActiveItem('administrators')"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUserGear"
-            />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Administrators</a>
-          </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'voluntaries'}"
-            @click="setActiveItem('voluntaries')"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUser"
-            />
-            <router-link
-              v-if="!isSidebarCollapsed"
-              to="/users/voluntaires"
-              class="ml-3 text-sm"
-            >
-              Voluntaires
-            </router-link>
 
-          </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            :class="{'bg-tertiary rounded-lg': activeMenuItem === 'managers'}"
-            @click="setActiveItem('managers')"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUserTie"
-            />
-            <router-link
-              v-if="!isSidebarCollapsed"
-              to="/admin/users/managers"
-              class="ml-3 text-sm"
-            >
-              Managers
-            </router-link>
-
-          </li>
-
-          <router-link :to="{name: 'agencies'}" >
-            <li
-                class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'managers' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
-                  class="transition-all duration-300 flex-shrink-0"
-                  :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-                  :icon="faBuilding"
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUserTie"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Managers</a>
+            </li>
+          </router-link>
+
+          <router-link :to="{ name: 'agencies' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faBuilding"
               />
               <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Agencies</a>
             </li>
@@ -164,10 +104,8 @@ onMounted(() => {
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-6 text-sm uppercase tracking-wider">Leave</li>
           </template>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-          >
+
+          <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -175,10 +113,8 @@ onMounted(() => {
             />
             <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">History</a>
           </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-          >
+
+          <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -214,4 +150,3 @@ onMounted(() => {
     </div>
   </div>
 </template>
-
