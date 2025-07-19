@@ -7,6 +7,7 @@ const GET_VOLUNTEERS = '/admin/user/voluntaries'
 const GET_AGENCIES = '/admin/user/agencies'
 const ADD_AGENCY = '/admin/user/agencies/add'
 const GET_MANAGERS = '/admin/user/managers'
+const SEARCH_MANAGERS = '/admin/user/Allmanagers'
 const ADD_MANAGER = '/admin/user/managers/add';
 
 export function useAdminApi() {
@@ -35,41 +36,32 @@ export function useAdminApi() {
     }
 
     async function getManagers(firstName: string = '',lastName: string = '',isEnabled: string = 'ALL',hostAgency: string = ''): Promise<List<Manager>> {
-    const response = await axios.get(GET_MANAGERS, {
-        params: {
-        first_name: firstName,
-        last_name: lastName,
-        is_enabled: isEnabled,
-        host_agency: hostAgency,
-        },
-    });
+        const response = await axios.get(GET_MANAGERS, {
+            params: {
+            first_name: firstName,
+            last_name: lastName,
+            is_enabled: isEnabled,
+            host_agency: hostAgency,
+            },
+        });
 
-    return Manager.parse(response.data);
+        return Manager.parse(response.data);
+    }
+
+    async function searchManager(firstName: string | null = null,lastName: string | null = null,userName: string | null = null,hostAgency: string | null = null,isEnabled: string | null = 'ALL'): Promise<List<Manager>> {
+        const response = await axios.get(SEARCH_MANAGERS, {
+            params: {
+                first_name: firstName,
+                last_name: lastName,
+                user_name: userName,
+                host_agency: hostAgency,
+                is_enabled: isEnabled,
+            }
+        });
+        return Manager.parse(response.data);
     }
 
 
-    
-
-<<<<<<< HEAD
-    async function addManager(data: {
-        firstName: string;
-        lastName: string;
-        userName: string;
-        sex: string;
-        identificationNumber: number;
-        password: string;
-        hostAgency: string;
-    }) {
-    await axios.post(ADD_MANAGER, {
-            first_name: data.firstName,
-            last_name: data.lastName,
-            user_name: data.userName,
-            sex: data.sex,
-            identification_number: data.identificationNumber,
-            password: data.password,
-            host_agency: data.hostAgency,
-    });
-=======
     async function addManager(firstName: string,lastName: string,userName: string,sex: string,identificationNumber: number,password: string,hostAgency: string) {
         await axios.post(ADD_MANAGER, {
             first_name: firstName,
@@ -80,11 +72,7 @@ export function useAdminApi() {
             password: password,
             host_agency: hostAgency,
         });
->>>>>>> 4a25645 (resolved conflict)
     }
 
-
-
-
-    return { getVolunteers, getAgencies, addAgency ,getManagers , addManager}
+    return { getVolunteers, getAgencies, addAgency ,getManagers , addManager, searchManager}
 }

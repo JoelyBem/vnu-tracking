@@ -6,17 +6,17 @@ import { ref, onMounted } from 'vue'
 import { toast } from 'vue3-toastify'
 
 const showModal = ref(false)
+
 const managers = ref([])
 const agencies = ref([])
-
 const hostAgency = ref('')
 const identificationNumber = ref('')
-const username = ref('')
+const userName = ref('')
 const firstName = ref('')
 const lastName = ref('')
-const isActive = ref('Yes')
+const isActive = ref('ALL')
 
-const { getManagers, getAgencies } = useAdminApi()
+const { getManagers, getAgencies, searchManager } = useAdminApi()
 
 const openModal = () => showModal.value = true
 const closeModal = () => {
@@ -46,16 +46,30 @@ onMounted(() => {
 })
 
 const search = () => {
-  
+  console.log("searchManager params", {
+    first_name: firstName.value || null,
+    last_name: lastName.value || null,
+    user_name: userName.value || null,
+    host_agency: hostAgency.value || null,
+    is_enabled: isActive.value || 'ALL',
+  })
+
+  searchManager(firstName.value || null,lastName.value || null,userName.value || null,hostAgency.value || null,isActive.value || 'ALL'
+  ).then(r => {
+    managers.value = r
+  }).catch(e => {
+    toast.error("An error occurred while searching managers: " + e.message)
+  })
 }
 
+
 const clear = () => {
-  hostAgency.value = ''
-  identificationNumber.value = ''
-  username.value = ''
-  firstName.value = ''
-  lastName.value = ''
-  isActive.value = 'Yes'
+  hostAgency.value = null
+  identificationNumber.value = null
+  userName.value = null
+  firstName.value = null
+  lastName.value = null
+  isActive.value = 'All'
   refreshManagers()
 }
 </script>
@@ -77,12 +91,8 @@ const clear = () => {
           </select>
         </div>
         <div class="flex-1 max-w-[300px]">
-          <label class="block mb-1 font-bold">Identification Number</label>
-          <input v-model="identificationNumber" type="text" class="w-full p-2 border border-gray-300 rounded" />
-        </div>
-        <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Username</label>
-          <input v-model="username" type="text" class="w-full p-2 border border-gray-300 rounded" />
+          <input v-model="userName" type="text" class="w-full p-2 border border-gray-300 rounded" />
         </div>
       </div>
 
@@ -97,9 +107,13 @@ const clear = () => {
         </div>
         <div class="flex-1 max-w-[300px]">
           <label class="block mb-1 font-bold">Is Active</label>
-          <select v-model="isActive" class="w-full p-2 border border-gray-300 rounded">
-            <option>Yes</option>
-            <option>No</option>
+          <select 
+            v-model="isActive"
+            class="w-full p-2 border border-gray-300 rounded"
+          >
+            <option value="ALL" selected>All</option>
+            <option value="YES">Yes</option>
+            <option value="NO">No</option>
           </select>
         </div>
       </div>

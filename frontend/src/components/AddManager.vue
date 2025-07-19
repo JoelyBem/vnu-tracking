@@ -1,34 +1,42 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+
 import { toast } from 'vue3-toastify'
 import ButtonClose from '@/components/ButtonClose.vue'
 import { useAdminApi } from '@/composables/AdminApi'
+import {onMounted, ref} from 'vue'
+import Agency from '@/assets/js/Agency.js'
 
 const { addManager } = useAdminApi()
 
-const form = ref({
-  firstName: '',
-  lastName: '',
-  username: '',
-  sex: '',
-  password: '',
-  idNumber: '',
-  hostAgency: '',
+const firstName = ref(null);
+const lastName = ref(null);
+const userName = ref(null);
+const sex = ref(null);
+const password = ref(null);
+const identificationNumber = ref(null);
+const hostAgencyId = ref(null);
+const hostAgencies = ref<Agency[]>([]);
+
+const { getAgencies } = useAdminApi()
+
+onMounted(async () => {
+  hostAgencies.value = await getAgencies()
 })
 
 const submit = () => {
   addManager(
-    form.value.firstName,
-    form.value.lastName,
-    form.value.username,
-    form.value.sex,
-    Number(form.value.idNumber),
-    form.value.password,
-    form.value.hostAgency
+    firstName.value,
+    lastName.value,
+    userName.value,
+    sex.value,
+    Number(identificationNumber.value),
+    password.value,
+    hostAgencyId.value
   )
     .then(() => toast.success("Manager added with success."))
     .catch((e) => toast.error(e.message))
 }
+
 
 </script>
 
@@ -43,22 +51,22 @@ const submit = () => {
           <div class="space-y-4">
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">First name</label>
-              <input v-model="form.firstName" type="text" class="w-full p-2 border-b border-gray-300" />
+              <input v-model="firstName" type="text" class="w-full p-2 border-b border-gray-300" />
             </div>
 
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">Last name</label>
-              <input v-model="form.lastName" type="text" class="w-full p-2 border-b border-gray-300" />
+              <input v-model="lastName" type="text" class="w-full p-2 border-b border-gray-300" />
             </div>
 
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">User name</label>
-              <input v-model="form.username" type="text" class="w-full p-2 border-b border-gray-300" />
+              <input v-model="userName" type="text" class="w-full p-2 border-b border-gray-300" />
             </div>
 
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">Sex</label>
-              <select v-model="form.sex" class="w-full p-2 border-b border-gray-300">
+              <select v-model="sex" class="w-full p-2 border-b border-gray-300">
                 <option value="">-- Select --</option>
                 <option value="MALE">Male</option>
                 <option value="FEMALE">Female</option>
@@ -67,7 +75,7 @@ const submit = () => {
 
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">Password</label>
-              <input v-model="form.password" type="password" class="w-full p-2 border-b border-gray-300" />
+              <input v-model="password" type="password" class="w-full p-2 border-b border-gray-300" />
             </div>
           </div>
         </div>
@@ -78,12 +86,15 @@ const submit = () => {
           <div class="space-y-4">
             <div>
               <label class="block text-sm font-medium text-gray-600 mb-1">Identification number</label>
-              <input v-model="form.idNumber" type="text" class="w-full p-2 border-b border-gray-300" />
+              <input v-model="identificationNumber" type="text" class="w-full p-2 border-b border-gray-300" />
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-600 mb-1">Host Agency</label>
-              <input v-model="form.hostAgency" type="text" class="w-full p-2 border-b border-gray-300" />
+                <label class="block text-sm font-medium text-gray-600 mb-1">Host Agency</label>
+                <select v-model="hostAgencyId"
+                        class="w-full p-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
+                  <option v-for="hostAgency in hostAgencies" :value="hostAgency.id">{{ hostAgency.name }}</option>
+                </select>
             </div>
           </div>
         </div>
