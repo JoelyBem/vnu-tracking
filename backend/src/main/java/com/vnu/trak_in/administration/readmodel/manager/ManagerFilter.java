@@ -4,14 +4,14 @@ public class ManagerFilter {
     private final String firstName;
     private final String lastName;
     private final String userName;
-    private final String hostAgency;
+    private final Integer hostAgencyId;
     private final IsEnabled isEnabled;
 
-    public ManagerFilter(String firstName, String lastName, String userName, String hostAgency, IsEnabled isEnabled) {
+    public ManagerFilter(String firstName, String lastName, String userName, Integer hostAgencyId, IsEnabled isEnabled) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
-        this.hostAgency = hostAgency;
+        this.hostAgencyId = hostAgencyId;
         this.isEnabled = isEnabled;
     }
 
@@ -27,13 +27,12 @@ public class ManagerFilter {
         return userName;
     }
 
-    public String getHostAgency() {
-        return hostAgency;
+    public Integer getHostAgencyId() {
+        return hostAgencyId;
     }
 
     public IsEnabled getIsEnabled() {
         return isEnabled;
     }
-
-    
+ 
 }

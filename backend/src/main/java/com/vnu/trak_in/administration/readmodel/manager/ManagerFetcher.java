@@ -41,9 +41,10 @@ public class ManagerFetcher {
             predicates.add(cb.equal(manager.get("username"), filter.getUserName()));
         }
 
-        if (filter.getHostAgency() != null) {
-            predicates.add(cb.equal(manager.get("hostAgency"), filter.getHostAgency()));
+        if (filter.getHostAgencyId() != null) {
+            predicates.add(cb.equal(manager.get("hostAgency").get("id"), filter.getHostAgencyId()));
         }
+
 
         if (filter.getIsEnabled() == IsEnabled.YES) {
             predicates.add(cb.equal(manager.get("enabled"), true));

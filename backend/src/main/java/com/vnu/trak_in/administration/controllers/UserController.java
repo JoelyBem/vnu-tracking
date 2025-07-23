@@ -86,26 +86,24 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @GetMapping("/Allmanagers")
+    @GetMapping("/managers")
     public List<ManagerDTO> managers(
             @RequestParam(name = "first_name", required = false) String firstName,
             @RequestParam(name = "last_name", required = false) String lastName,
             @RequestParam(name = "user_name", required = false) String userName,
-            @RequestParam(name = "host_agency", required = false) String hostAgency,
+            @RequestParam(name = "agency_id", required = false) Integer agencyId,
             @RequestParam(name = "is_enabled", required = false) com.vnu.trak_in.administration.readmodel.manager.IsEnabled isEnabled
     ) {
-        return this.managerFetcher.search(new ManagerFilter(firstName, lastName, userName, hostAgency, isEnabled));
+        return this.managerFetcher.search(
+            new ManagerFilter(firstName, lastName, userName, agencyId, isEnabled)
+        );
     }
 
-    @GetMapping("/managers")
-    public Iterable<UserDTO> managers() {
-        return UserDTO.fromUsers(this.repository.findByAuthority(Role.MANAGER.name));
-    }
 
     @PostMapping("/managers/add")
     public ResponseEntity<Void> addManager(@RequestBody @Valid CreateManagerDTO request) {
         this.addManagerHandler.handle(new com.vnu.trak_in.administration.usecase.addmanager.Command(request.getFirstName(), request.getLastName(), request.getUserName(), request.getSex(),
-                request.getIdentificationNumber(), request.getPassword(), request.getHostAgency()));
+                request.getIdentificationNumber(), request.getPassword(), request.getHostAgencyId()));
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

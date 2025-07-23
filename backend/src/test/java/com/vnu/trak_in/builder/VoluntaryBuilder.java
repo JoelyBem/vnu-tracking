@@ -1,12 +1,12 @@
 package com.vnu.trak_in.builder;
 
+import java.time.LocalDate;
+
 import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.user.entity.ContractDetails;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
-
-import java.time.LocalDate;
 
 public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
     private String regionalUnit;
@@ -76,7 +76,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
                         eodAtDutyStation != null ? eodAtDutyStation : LocalDate.now(),
                         hostAgency,
                         placeOfHomeLeave != null ? placeOfHomeLeave : this.faker.address().city(),
-                        this.manager != null ? this.manager : ManagerBuilder.instance().withHostAgency(hostAgency.getName()).build()));
+                        this.manager != null ? this.manager : ManagerBuilder.instance().withHostAgency(hostAgency).build()));
     }
 
     public static VoluntaryBuilder instance() {
