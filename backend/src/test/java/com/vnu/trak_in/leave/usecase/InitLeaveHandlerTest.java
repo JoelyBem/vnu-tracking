@@ -1,7 +1,17 @@
 package com.vnu.trak_in.leave.usecase;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.github.javafaker.Faker;
 import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.agency.repository.AgencyRepository;
 import com.vnu.trak_in.builder.AgencyBuilder;
 import com.vnu.trak_in.builder.ManagerBuilder;
 import com.vnu.trak_in.builder.VoluntaryBuilder;
@@ -13,14 +23,6 @@ import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Voluntary;
 import com.vnu.trak_in.user.repository.ManagerRepository;
 import com.vnu.trak_in.user.repository.VoluntaryRepository;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.transaction.annotation.Transactional;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -36,6 +38,8 @@ public class InitLeaveHandlerTest {
 
     @Autowired
     private ManagerRepository managerRepository;
+    @Autowired
+    private AgencyRepository agencyRepository;
 
     @Test
     public void givenNotExistentVoluntary_whenHandling_thenThrowException() {
@@ -47,8 +51,8 @@ public class InitLeaveHandlerTest {
     @Test
     public void givenVoluntary_whenHandling_thenRemainingLeaveBuilt() {
         Integer identificationNumber = this.faker.number().randomDigit();
-        Agency agency = AgencyBuilder.instance().build();
-        Manager manager = ManagerBuilder.getInstance().withHostAgency(agency.getName()).build();
+        Agency agency = this.agencyRepository.save(AgencyBuilder.instance().build());
+        Manager manager = ManagerBuilder.instance().withHostAgency(agency).build();
         this.managerRepository.save(manager);
         Voluntary voluntary = VoluntaryBuilder.instance()
                 .withManager(manager)

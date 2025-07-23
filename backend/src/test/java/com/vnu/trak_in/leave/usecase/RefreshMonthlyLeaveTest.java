@@ -1,5 +1,13 @@
 package com.vnu.trak_in.leave.usecase;
 
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.github.javafaker.Faker;
 import com.vnu.trak_in.AbstractIntegrationTestCase;
 import com.vnu.trak_in.agency.model.Agency;
@@ -13,12 +21,6 @@ import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Voluntary;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import java.time.LocalDate;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     private final Faker faker = new Faker();
@@ -28,8 +30,8 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
     @Test
     public void whenHandlingNotInitializedVoluntaries_thenThrowException() {
-        Agency agency = AgencyBuilder.instance().build();
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        Agency agency = this.agencyRepository.save(AgencyBuilder.instance().build());
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification1 = 22;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(19)
@@ -46,7 +48,8 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenAnnualRemainingLeaveUpdated() {
         Agency agency = AgencyBuilder.instance().build();
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        agency = this.agencyRepository.save(agency);
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(15)
@@ -69,7 +72,8 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenEducationalRemainingLeaveUpdated() {
         Agency agency = AgencyBuilder.instance().build();
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        agency = this.agencyRepository.save(agency);
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(15)
@@ -93,7 +97,8 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenCertifiedSickRemainingLeaveUpdated() {
         Agency agency = AgencyBuilder.instance().build();
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        agency = this.agencyRepository.save(agency);
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(15)

@@ -1,12 +1,18 @@
 package com.vnu.trak_in.user.entity;
 
+import java.time.LocalDate;
+import java.util.Objects;
+
 import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.exception.ManagerNotValidException;
-import jakarta.persistence.*;
 
-import java.time.LocalDate;
-import java.util.Objects;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
 @Embeddable
 public class ContractDetails {
@@ -65,7 +71,7 @@ public class ContractDetails {
         this.eodAtDutyStation = eodAtDutyStation;
         this.hostAgency = hostAgency;
         this.placeOfHomeLeave = placeOfHomeLeave;
-        if (!Objects.equals(manager.getHostAgency(), this.hostAgency.getName())) {
+        if (!Objects.equals(manager.getHostAgency(), this.hostAgency)) {
             throw new ManagerNotValidException("Manager and user should have the same host agency.");
         }
         this.manager = manager;
