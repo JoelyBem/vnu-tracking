@@ -12,7 +12,10 @@ public class AgencyDTO {
     }
 
     public static AgencyDTO fromAgency(Agency agency) {
-        return new AgencyDTO(agency.getId(), agency.getName());
+        return new AgencyDTO(
+            agency.getId(),
+            agency.getName()
+        );
     }
 
     public Integer getId() {

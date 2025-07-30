@@ -6,6 +6,7 @@ import Volunteer from '@/views/volunteer/Volunteer.vue'
 import Conge from '@/views/volunteer/Conge.vue';
 import Demande from '@/views/volunteer/Demande.vue';
 import Base from '@/layouts/Base.vue'
+import Managers from '@/views/users/Managers.vue'
 import {useUser} from '@/stores/user'
 import Agencies from '@/views/users/Agencies.vue'
 import UserPanel from '@/layouts/UserPanel.vue';
@@ -30,6 +31,11 @@ const routes = [
                 name: 'administrators',
                 path: 'users/administrators',
                 component: Administrators,
+            },
+            {
+                path: 'users/managers',
+                name: 'managers',
+                component: Managers,
             },
             {
                 path: 'users/voluntaires',

@@ -53,8 +53,9 @@ public class CreateVoluntaryDTO {
     @NotEmpty(message = "EOD at duty station should not be empty.")
     private final String eodAtDutyStation;
 
-    @NotEmpty(message = "Host agency should not be empty.")
-    private final String hostAgency;
+    @Positive(message = "Host agency id should be positive.")
+    @NotNull(message = "Host agency id should be specified.")
+    private final Integer hostAgencyId;
 
     @NotEmpty(message = "Place of home leave should not be empty.")
     private final String placeOfHomeLeave;
@@ -66,7 +67,7 @@ public class CreateVoluntaryDTO {
 
     public CreateVoluntaryDTO(String firstName, String lastName, String userName, String sex, Integer identificationNumber,
                               String password, String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation,
-                              String eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Integer managerId) {
+                              String eodAtDutyStation, Integer hostAgencyId, String placeOfHomeLeave, Integer managerId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
@@ -79,7 +80,7 @@ public class CreateVoluntaryDTO {
         this.password = password;
         this.regionalUnit = regionalUnit;
         this.dutyStation = dutyStation;
-        this.hostAgency = hostAgency;
+        this.hostAgencyId = hostAgencyId;
         this.placeOfHomeLeave = placeOfHomeLeave;
         this.eodDate = eodDate;
         this.contractDuration = contractDuration;
@@ -125,8 +126,8 @@ public class CreateVoluntaryDTO {
         return LocalDate.parse(this.eodAtDutyStation, this.dateFormatter);
     }
 
-    public String getHostAgency() {
-        return hostAgency;
+    public Integer getHostAgencyId() {
+        return hostAgencyId;
     }
 
     public String getPlaceOfHomeLeave() {

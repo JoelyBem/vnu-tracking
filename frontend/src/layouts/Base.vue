@@ -8,17 +8,18 @@ import {
   faCalendarDays,
   faCalendarPlus,
   faBars,
-  faArrowRightFromBracket, faBuilding
+  faArrowRightFromBracket,
+  faBuilding
 } from '@fortawesome/free-solid-svg-icons';
 import UnvLogo from '../assets/img/unv_logo.svg';
-import {useUser} from '@/stores/user.js'
-import router from '@/router/index.js'
+import { useUser } from '@/stores/user.js';
+import router from '@/router/index.js';
 
-const userStore = useUser()
+const userStore = useUser();
 
 function logout() {
-  userStore.logout()
-  router.push('/admin/login')
+  userStore.logout();
+  router.push('/admin/login');
 }
 
 const isSidebarCollapsed = ref(false);
@@ -28,7 +29,6 @@ const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value;
   areIconsExpanded.value = !areIconsExpanded.value;
 };
-
 </script>
 
 <template>
@@ -43,7 +43,7 @@ const toggleSidebar = () => {
           <h2 class="w-36 h-8 rounded-2xl bg-tertiary text-lg font-primary text-center">UNV Tracking</h2>
         </template>
         <template v-else>
-          <div class="w-10 h-10 rounded-2xl bg-tertiary flex items-center justify-center ">
+          <div class="w-10 h-10 rounded-2xl bg-tertiary flex items-center justify-center">
             <span class="text-black font-bold text-lg">V</span>
           </div>
         </template>
@@ -56,10 +56,8 @@ const toggleSidebar = () => {
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
 
-          <router-link :to="{name: 'administrators'}" >
-            <li
-              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'administrators' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
                 class="transition-all duration-300 flex-shrink-0"
                 :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -69,10 +67,8 @@ const toggleSidebar = () => {
             </li>
           </router-link>
 
-          <router-link :to="{name: 'voluntaries'}" >
-            <li
-              class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'voluntaries' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
                 class="transition-all duration-300 flex-shrink-0"
                 :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -81,26 +77,24 @@ const toggleSidebar = () => {
               <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Voluntaries</a>
             </li>
           </router-link>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-          >
-            <FontAwesomeIcon
-              class="transition-all duration-300 flex-shrink-0"
-              :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-              :icon="faUserTie"
-            />
-            <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Managers</a>
-          </li>
 
-          <router-link :to="{name: 'agencies'}" >
-            <li
-                class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-            >
+          <router-link :to="{ name: 'managers' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
               <FontAwesomeIcon
-                  class="transition-all duration-300 flex-shrink-0"
-                  :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
-                  :icon="faBuilding"
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faUserTie"
+              />
+              <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Managers</a>
+            </li>
+          </router-link>
+
+          <router-link :to="{ name: 'agencies' }" class="block">
+            <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
+              <FontAwesomeIcon
+                class="transition-all duration-300 flex-shrink-0"
+                :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
+                :icon="faBuilding"
               />
               <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">Agencies</a>
             </li>
@@ -110,10 +104,8 @@ const toggleSidebar = () => {
           <template v-if="!isSidebarCollapsed">
             <li class="font-primary ml-2 mb-2 mt-6 text-sm uppercase tracking-wider">Leave</li>
           </template>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-          >
+
+          <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -121,10 +113,8 @@ const toggleSidebar = () => {
             />
             <a v-if="!isSidebarCollapsed" href="#" class="ml-3 text-sm">History</a>
           </li>
-          
-          <li 
-            class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
-          >
+
+          <li class="px-3 py-3 flex items-center transition-colors duration-200 cursor-pointer">
             <FontAwesomeIcon
               class="transition-all duration-300 flex-shrink-0"
               :class="areIconsExpanded ? 'w-7 scale-180' : 'w-5'"
@@ -160,4 +150,3 @@ const toggleSidebar = () => {
     </div>
   </div>
 </template>
-

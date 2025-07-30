@@ -1,11 +1,18 @@
 package com.vnu.trak_in.user.entity;
 
-import com.vnu.trak_in.exception.DomainException;
-import com.vnu.trak_in.exception.ManagerNotValidException;
-import jakarta.persistence.*;
-
 import java.time.LocalDate;
 import java.util.Objects;
+
+import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.exception.DomainException;
+import com.vnu.trak_in.exception.ManagerNotValidException;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
 @Embeddable
 public class ContractDetails {
@@ -27,19 +34,20 @@ public class ContractDetails {
     private LocalDate eodAtDutyStation;
 
     @Column(nullable = false)
-    private String hostAgency;
-
-    @Column(nullable = false)
     private String placeOfHomeLeave;
 
     @ManyToOne
     @JoinColumn(name = "manager_id", nullable = false)
     private Manager manager;
 
+    @ManyToOne
+    @JoinColumn(name = "agency_id", nullable = false)
+    private Agency hostAgency;
+
     public ContractDetails() {
     }
 
-    public ContractDetails(String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, String hostAgency, String placeOfHomeLeave, Manager manager) {
+    public ContractDetails(String regionalUnit, LocalDate eodDate, Integer contractDuration, String dutyStation, LocalDate eodAtDutyStation, Agency hostAgency, String placeOfHomeLeave, Manager manager) {
         Objects.requireNonNull(regionalUnit);
         Objects.requireNonNull(eodDate);
         Objects.requireNonNull(dutyStation);
@@ -69,12 +77,7 @@ public class ContractDetails {
         this.manager = manager;
     }
 
-    public ContractDetails(String hostAgency) {
-        Objects.requireNonNull(hostAgency);
-        this.hostAgency = hostAgency;
-    }
-
-    public String getHostAgency() {
+    public Agency getHostAgency() {
         return this.hostAgency;
     }
 

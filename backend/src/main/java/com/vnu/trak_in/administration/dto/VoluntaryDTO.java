@@ -17,7 +17,7 @@ public class VoluntaryDTO extends UserDTO {
     }
 
     public static VoluntaryDTO fromVoluntary(Voluntary v) {
-        return new VoluntaryDTO(v.getId(), v.getUsername(), v.getFirstName(), v.getLastName(), v.getIdentificationNumber(), v.getSex().name(), v.getContract().getHostAgency(), v.getContract().getDutyStation());
+        return new VoluntaryDTO(v.getId(), v.getUsername(), v.getFirstName(), v.getLastName(), v.getIdentificationNumber(), v.getSex().name(), v.getContract().getHostAgency().getName(), v.getContract().getDutyStation());
     }
 
     public String getSex() {

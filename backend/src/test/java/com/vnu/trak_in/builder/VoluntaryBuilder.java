@@ -1,11 +1,12 @@
 package com.vnu.trak_in.builder;
 
+import java.time.LocalDate;
+
+import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.user.entity.ContractDetails;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
-
-import java.time.LocalDate;
 
 public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
     private String regionalUnit;
@@ -13,7 +14,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
     private Integer contractDuration;
     private String dutyStation;
     private LocalDate eodAtDutyStation;
-    private String hostAgency;
+    private Agency hostAgency;
     private String placeOfHomeLeave;
     private Manager manager;
 
@@ -38,7 +39,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
         return this;
     }
 
-    public VoluntaryBuilder withHostAgency(String hostAgency) {
+    public VoluntaryBuilder withHostAgency(Agency hostAgency) {
         this.hostAgency = hostAgency;
         return this;
     }
@@ -60,7 +61,7 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
 
     @Override
     public Voluntary build() {
-        String hostAgency = this.hostAgency != null ? this.hostAgency : this.faker.company().name();
+        Agency hostAgency = this.hostAgency != null ? this.hostAgency : AgencyBuilder.instance().build();
         return new Voluntary(this.id != null ? this.id : this.faker.number().randomDigitNotZero(),
                 this.firstName != null ? this.firstName : this.faker.name().firstName(),
                 this.lastName != null ? this.lastName : this.faker.name().lastName(),

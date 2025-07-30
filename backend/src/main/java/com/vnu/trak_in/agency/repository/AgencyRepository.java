@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface AgencyRepository extends CrudRepository<Agency, Integer> {
     Optional<Agency> findByName(String name);
+
+    Optional<Agency> findById(Integer id);
 }
