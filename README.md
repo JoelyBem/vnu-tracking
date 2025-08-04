@@ -43,6 +43,8 @@ On backend we use maven version 3.9.9 available on dockerhub. We use different d
 All API should be available under `/api` endpoints on ports 80.
 To create an administrator after all service are running, you can use the command `make add-administrator`.
 
+To run tests run the command `make mvn-test`
+
 **Frontend:**
 On frontend, there are only two main dependencies:
 - vue js which is the base framework

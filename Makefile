@@ -28,3 +28,6 @@ yarn-install:
 
 mvn-compile:
 	docker compose run --rm -it cli mvn compile
+
+mvn-test:
+	docker compose run --rm -it cli mvn test

@@ -1,6 +1,7 @@
 package com.vnu.trak_in.leave.usecase;
 
 import com.github.javafaker.Faker;
+import com.vnu.trak_in.AbstractIntegrationTestCase;
 import com.vnu.trak_in.agency.model.Agency;
 import com.vnu.trak_in.builder.AgencyBuilder;
 import com.vnu.trak_in.builder.ManagerBuilder;
@@ -14,18 +15,11 @@ import com.vnu.trak_in.user.entity.Voluntary;
 import com.vnu.trak_in.user.repository.ManagerRepository;
 import com.vnu.trak_in.user.repository.VoluntaryRepository;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(SpringExtension.class)
-@SpringBootTest
-@Transactional
-public class InitLeaveHandlerTest {
+public class InitLeaveHandlerTest extends AbstractIntegrationTestCase {
     @Autowired
     private Handler handler;
 
@@ -47,10 +41,11 @@ public class InitLeaveHandlerTest {
     @Test
     public void givenVoluntary_whenHandling_thenRemainingLeaveBuilt() {
         Integer identificationNumber = this.faker.number().randomDigit();
-        Agency agency = AgencyBuilder.instance().build();
+        Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
         Manager manager = ManagerBuilder.getInstance().withHostAgency(agency.getName()).build();
         this.managerRepository.save(manager);
         Voluntary voluntary = VoluntaryBuilder.instance()
+                .withId(13)
                 .withManager(manager)
                 .withHostAgency(agency)
                 .withIdentificationNumber(identificationNumber)

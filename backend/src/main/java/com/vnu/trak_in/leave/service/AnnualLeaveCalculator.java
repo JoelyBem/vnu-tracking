@@ -2,13 +2,15 @@ package com.vnu.trak_in.leave.service;
 
 import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.leave.DayOff;
+import com.vnu.trak_in.leave.entity.RemainingDay;
+import com.vnu.trak_in.leave.entity.RemainingLeave;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
 @Service("annual_leave_calculator")
 public class AnnualLeaveCalculator {
-    private Float dayOffOfStartingMonthFromStartDate(LocalDate eodDate) {
+    private RemainingDay dayOffOfStartingMonthFromStartDate(LocalDate eodDate) {
         if (eodDate.getDayOfMonth() == 1) {
             return DayOff.ANNUAL_LEAVE_PER_MONTH;
         }
@@ -26,8 +28,8 @@ public class AnnualLeaveCalculator {
      * @param eodDate Starting date
      * @return Float which is the remaining day off until today
      */
-    public Float remainingDaysOffUntilToday(LocalDate eodDate) {
-        Float firstMonthDaysOff = this.dayOffOfStartingMonthFromStartDate(eodDate);
+    public RemainingDay remainingDaysOffUntilToday(LocalDate eodDate) {
+        RemainingDay firstMonthDaysOff = this.dayOffOfStartingMonthFromStartDate(eodDate);
         LocalDate today = LocalDate.now();
         if (eodDate.isAfter(today)) {
             throw new DomainException("Starting date should be before today.");
@@ -37,15 +39,16 @@ public class AnnualLeaveCalculator {
         }
         int yearDiff = today.getYear() - eodDate.getYear();
         Integer monthDiff = today.getMonth().getValue() + (12 - eodDate.getMonth().getValue()) + (12 * (yearDiff - 1));
+        float result = monthDiff * DayOff.ANNUAL_LEAVE_PER_MONTH.toFloat() + firstMonthDaysOff.toFloat();
 
-        return monthDiff * DayOff.ANNUAL_LEAVE_PER_MONTH + firstMonthDaysOff;
+        return new RemainingDay(result);
     }
 
-    public Float allocateMonthlyDaysOff(Float remaining) {
-        Float expected = remaining + DayOff.ANNUAL_LEAVE_PER_MONTH;
-        if (expected > DayOff.MAX_ANNUAL_LEAVE_ACCUMULATION) {
+    public RemainingDay allocateMonthlyDaysOff(RemainingDay remaining) {
+        float expected = remaining.toFloat() + DayOff.ANNUAL_LEAVE_PER_MONTH.toFloat();
+        if (expected > DayOff.MAX_ANNUAL_LEAVE_ACCUMULATION.toFloat()) {
             return DayOff.MAX_ADVANCE_ON_LEAVE;
         }
-        return expected;
+        return new RemainingDay(expected);
     }
 }

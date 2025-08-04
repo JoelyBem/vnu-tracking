@@ -9,6 +9,7 @@ import com.vnu.trak_in.builder.VoluntaryBuilder;
 import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.leave.DayOff;
 import com.vnu.trak_in.leave.entity.LeaveType;
+import com.vnu.trak_in.leave.entity.RemainingDay;
 import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import com.vnu.trak_in.user.entity.Manager;
@@ -28,7 +29,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
     @Test
     public void whenHandlingNotInitializedVoluntaries_thenThrowException() {
-        Agency agency = AgencyBuilder.instance().build();
+        Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
         Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
         Integer identification1 = 22;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
@@ -45,15 +46,16 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
     @Test
     public void whenHandling_thenAnnualRemainingLeaveUpdated() {
-        Agency agency = AgencyBuilder.instance().build();
+        Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
         Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
-                .withId(15)
+                .withId(26)
                 .withManager(manager)
                 .withHostAgency(agency)
                 .withIdentificationNumber(identification).build();
-        Float initialRemainingDays = 2F;
+        float init = 2F;
+        RemainingDay initialRemainingDays = new RemainingDay(init);
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.certifiedSick(voluntary1));
@@ -63,12 +65,14 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
-        assertEquals(initialRemainingDays + DayOff.ANNUAL_LEAVE_PER_MONTH, v.getRemainingLeave(LeaveType.ANNUAL_LEAVE).getRemainingDays());
+
+        RemainingDay expected = DayOff.ANNUAL_LEAVE_PER_MONTH.add(initialRemainingDays);
+        assertTrue(expected.equalsTo(v.getRemainingLeave(LeaveType.ANNUAL_LEAVE).getRemainingDays()));
     }
 
     @Test
     public void whenHandling_thenEducationalRemainingLeaveUpdated() {
-        Agency agency = AgencyBuilder.instance().build();
+        Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
         Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
@@ -77,7 +81,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withHostAgency(agency)
                 .withEodDate(LocalDate.now().minusMonths(15))
                 .withIdentificationNumber(identification).build();
-        Float initialRemainingDays = 2F;
+        RemainingDay initialRemainingDays = new RemainingDay(2F);
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.certifiedSick(voluntary1));
@@ -87,12 +91,13 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
-        assertEquals(0, v.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).getRemainingDays());
+        RemainingDay expected = new RemainingDay(0F);
+        assertTrue(expected.equalsTo(v.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).getRemainingDays()));
     }
 
     @Test
     public void whenHandling_thenCertifiedSickRemainingLeaveUpdated() {
-        Agency agency = AgencyBuilder.instance().build();
+        Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
         Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
@@ -100,11 +105,11 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withEodDate(LocalDate.now().minusMonths(13))
                 .withManager(manager)
                 .withHostAgency(agency)
-                .withEodDate(LocalDate.now().minusMonths(15))
+                .withEodDate(LocalDate.now().minusMonths(13))
                 .withIdentificationNumber(identification).build();
-        Float initialRemainingDays = 2F;
+        RemainingDay initialRemainingDays = new RemainingDay(2F);
         RemainingLeave sickLeave = RemainingLeave.certifiedSick(voluntary1);
-        sickLeave.changeRemainingDays(15F);
+        sickLeave.changeRemainingDays(new RemainingDay(15F));
         voluntary1.addRemainingLeave(RemainingLeave.annual(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational(voluntary1, initialRemainingDays));
         voluntary1.addRemainingLeave(sickLeave);
@@ -114,6 +119,6 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
-        assertEquals(30, v.getRemainingLeave(LeaveType.CERTIFIED_SICK_LEAVE).getRemainingDays());
+        assertTrue(DayOff.CERTIFIED_SICK_LEAVE.equalsTo(v.getRemainingLeave(LeaveType.CERTIFIED_SICK_LEAVE).getRemainingDays()));
     }
 }

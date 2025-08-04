@@ -1,5 +1,8 @@
 package com.vnu.trak_in;
 
+import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.agency.repository.AgencyRepository;
+import com.vnu.trak_in.builder.AgencyBuilder;
 import com.vnu.trak_in.builder.ManagerBuilder;
 import com.vnu.trak_in.builder.VoluntaryBuilder;
 import com.vnu.trak_in.user.entity.Manager;
@@ -19,6 +22,9 @@ abstract public class AbstractIntegrationTestCase {
     @Autowired
     private ManagerRepository managerRepository;
 
+    @Autowired
+    private AgencyRepository agencyRepository;
+
     protected Manager loadManagerFixture(ManagerBuilder builder) {
         Manager manager = builder.build();
         this.managerRepository.save(manager);
@@ -31,5 +37,12 @@ abstract public class AbstractIntegrationTestCase {
         this.voluntaryRepository.save(voluntary);
 
         return voluntary;
+    }
+
+    protected Agency loadAgencyFixture(AgencyBuilder builder) {
+        Agency agency = builder.build();
+        this.agencyRepository.save(agency);
+
+        return agency;
     }
 }

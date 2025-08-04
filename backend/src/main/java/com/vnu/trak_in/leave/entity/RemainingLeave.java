@@ -2,7 +2,6 @@ package com.vnu.trak_in.leave.entity;
 
 import com.vnu.trak_in.leave.DayOff;
 import com.vnu.trak_in.leave.service.SickLeaveCalculator;
-import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
 import jakarta.persistence.*;
 
@@ -22,11 +21,15 @@ public class RemainingLeave {
     @Column(nullable = false)
     private LeaveType type;
 
-    @Column(name = "remaining_days", nullable = false)
-    private Float remainingDays;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "intPart", column = @Column(name = "remaining_days_int_part")),
+            @AttributeOverride(name = "decimalPart", column = @Column(name = "remaining_days_decimal_part"))
+    })
+    private RemainingDay remainingDays;
 
 
-    private RemainingLeave(Voluntary user, LeaveType type, Float remainingDays) {
+    private RemainingLeave(Voluntary user, LeaveType type, RemainingDay remainingDays) {
         this.id = type.getCode() + "_" + user.getId().toString();
         this.type = type;
         this.remainingDays = remainingDays;
@@ -35,11 +38,11 @@ public class RemainingLeave {
     public RemainingLeave() {
     }
 
-    public static RemainingLeave annual(Voluntary voluntary, Float remainingDays) {
+    public static RemainingLeave annual(Voluntary voluntary, RemainingDay remainingDays) {
         return new RemainingLeave(voluntary, LeaveType.ANNUAL_LEAVE, remainingDays);
     }
 
-    public static RemainingLeave educational(Voluntary voluntary, Float remainingDays) {
+    public static RemainingLeave educational(Voluntary voluntary, RemainingDay remainingDays) {
         return new RemainingLeave(voluntary, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
     }
 
@@ -51,7 +54,7 @@ public class RemainingLeave {
         return new RemainingLeave(voluntary, LeaveType.CERTIFIED_SICK_LEAVE, SickLeaveCalculator.remainingDaysForCertifiedForAGivenDuration(voluntary.getContract().getContractDuration()));
     }
 
-    public Float getRemainingDays() {
+    public RemainingDay getRemainingDays() {
         return this.remainingDays;
     }
 
@@ -63,7 +66,7 @@ public class RemainingLeave {
         this.voluntary = voluntary;
     }
 
-    public void changeRemainingDays(Float remainingDays) {
+    public void changeRemainingDays(RemainingDay remainingDays) {
         Objects.requireNonNull(remainingDays);
         this.remainingDays = remainingDays;
     }
