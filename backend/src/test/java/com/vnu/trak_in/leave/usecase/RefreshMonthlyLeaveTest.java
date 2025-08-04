@@ -33,7 +33,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandlingNotInitializedVoluntaries_thenThrowException() {
         Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification1 = 22;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(19)
@@ -50,7 +50,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenAnnualRemainingLeaveUpdated() {
         Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(26)
@@ -76,7 +76,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenEducationalRemainingLeaveUpdated() {
         Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(15)
@@ -101,7 +101,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
     @Test
     public void whenHandling_thenCertifiedSickRemainingLeaveUpdated() {
         Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
-        Manager manager = this.loadManagerFixture(ManagerBuilder.getInstance().withHostAgency(agency.getName()));
+        Manager manager = this.loadManagerFixture(ManagerBuilder.instance().withHostAgency(agency));
         Integer identification = 26;
         Voluntary voluntary1 = VoluntaryBuilder.instance()
                 .withId(15)

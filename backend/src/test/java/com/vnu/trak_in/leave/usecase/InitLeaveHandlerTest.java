@@ -3,11 +3,7 @@ package com.vnu.trak_in.leave.usecase;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.github.javafaker.Faker;
 import com.vnu.trak_in.AbstractIntegrationTestCase;
@@ -54,7 +50,7 @@ public class InitLeaveHandlerTest extends AbstractIntegrationTestCase {
     public void givenVoluntary_whenHandling_thenRemainingLeaveBuilt() {
         Integer identificationNumber = this.faker.number().randomDigit();
         Agency agency = this.loadAgencyFixture(AgencyBuilder.instance());
-        Manager manager = ManagerBuilder.getInstance().withHostAgency(agency.getName()).build();
+        Manager manager = ManagerBuilder.instance().withHostAgency(agency).build();
         this.managerRepository.save(manager);
         Voluntary voluntary = VoluntaryBuilder.instance()
                 .withId(13)
