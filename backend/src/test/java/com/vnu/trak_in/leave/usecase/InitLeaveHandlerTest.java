@@ -1,8 +1,18 @@
 package com.vnu.trak_in.leave.usecase;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.github.javafaker.Faker;
 import com.vnu.trak_in.AbstractIntegrationTestCase;
 import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.agency.repository.AgencyRepository;
 import com.vnu.trak_in.builder.AgencyBuilder;
 import com.vnu.trak_in.builder.ManagerBuilder;
 import com.vnu.trak_in.builder.VoluntaryBuilder;
@@ -30,6 +40,8 @@ public class InitLeaveHandlerTest extends AbstractIntegrationTestCase {
 
     @Autowired
     private ManagerRepository managerRepository;
+    @Autowired
+    private AgencyRepository agencyRepository;
 
     @Test
     public void givenNotExistentVoluntary_whenHandling_thenThrowException() {

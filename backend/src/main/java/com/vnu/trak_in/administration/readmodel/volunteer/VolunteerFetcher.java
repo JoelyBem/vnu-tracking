@@ -1,15 +1,17 @@
 package com.vnu.trak_in.administration.readmodel.volunteer;
 
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
 import com.vnu.trak_in.administration.dto.VoluntaryDTO;
 import com.vnu.trak_in.user.entity.Voluntary;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 public class VolunteerFetcher {

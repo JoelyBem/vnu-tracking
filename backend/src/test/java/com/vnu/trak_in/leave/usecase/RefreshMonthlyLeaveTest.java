@@ -1,5 +1,13 @@
 package com.vnu.trak_in.leave.usecase;
 
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.github.javafaker.Faker;
 import com.vnu.trak_in.AbstractIntegrationTestCase;
 import com.vnu.trak_in.agency.model.Agency;
@@ -14,11 +22,6 @@ import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Voluntary;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import java.time.LocalDate;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
