@@ -1,7 +1,6 @@
 package com.vnu.trak_in.leave.entity;
 
 import com.vnu.trak_in.leave.DayOff;
-import com.vnu.trak_in.leave.service.SickLeaveCalculator;
 import com.vnu.trak_in.user.entity.Voluntary;
 import jakarta.persistence.*;
 
@@ -29,8 +28,8 @@ public class RemainingLeave {
     private RemainingDay remainingDays;
 
 
-    private RemainingLeave(Voluntary user, LeaveType type, RemainingDay remainingDays) {
-        this.id = type.getCode() + "_" + user.getId().toString();
+    private RemainingLeave(String id, LeaveType type, RemainingDay remainingDays) {
+        this.id = id;
         this.type = type;
         this.remainingDays = remainingDays;
     }
@@ -38,20 +37,20 @@ public class RemainingLeave {
     public RemainingLeave() {
     }
 
-    public static RemainingLeave annual(Voluntary voluntary, RemainingDay remainingDays) {
-        return new RemainingLeave(voluntary, LeaveType.ANNUAL_LEAVE, remainingDays);
+    public static RemainingLeave annual(String id, RemainingDay remainingDays) {
+        return new RemainingLeave(id, LeaveType.ANNUAL_LEAVE, remainingDays);
     }
 
-    public static RemainingLeave educational(Voluntary voluntary, RemainingDay remainingDays) {
-        return new RemainingLeave(voluntary, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
+    public static RemainingLeave educational(String id, RemainingDay remainingDays) {
+        return new RemainingLeave(id, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
     }
 
-    public static RemainingLeave nonCertifiedSick(Voluntary voluntary) {
-        return new RemainingLeave(voluntary, LeaveType.NON_CERTIFIED_SICK_LEAVE, DayOff.NON_CERTIFIED_SICK_LEAVES);
+    public static RemainingLeave nonCertifiedSick(String id) {
+        return new RemainingLeave(id, LeaveType.NON_CERTIFIED_SICK_LEAVE, DayOff.NON_CERTIFIED_SICK_LEAVES);
     }
 
-    public static RemainingLeave certifiedSick(Voluntary voluntary) {
-        return new RemainingLeave(voluntary, LeaveType.CERTIFIED_SICK_LEAVE, SickLeaveCalculator.remainingDaysForCertifiedForAGivenDuration(voluntary.getContract().getContractDuration()));
+    public static RemainingLeave certifiedSick(String id, RemainingDay remainingDays) {
+        return new RemainingLeave(id, LeaveType.CERTIFIED_SICK_LEAVE, remainingDays);
     }
 
     public RemainingDay getRemainingDays() {

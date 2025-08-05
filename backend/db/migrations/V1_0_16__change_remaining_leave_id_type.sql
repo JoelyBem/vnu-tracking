@@ -1,0 +1,2 @@
+ALTER TABLE remaining_leaves ALTER COLUMN id DROP DEFAULT ;
+ALTER TABLE remaining_leaves ALTER COLUMN id TYPE VARCHAR(100);
