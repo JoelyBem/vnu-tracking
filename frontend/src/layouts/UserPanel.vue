@@ -56,7 +56,7 @@ const toggleSidebar = () => {
             <li class="font-primary ml-2 mb-2 mt-4 text-sm uppercase tracking-wider">Users</li>
           </template>
 
-          <router-link :to="{name: 'administrators'}" >
+          <router-link :to="{name: 'presence'}" >
             <li
               class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
             >
@@ -69,7 +69,7 @@ const toggleSidebar = () => {
             </li>
           </router-link>
 
-          <router-link :to="{name: 'voluntaries'}" >
+          <router-link :to="{name: 'conge'}" >
             <li
               class="px-3 py-3 hover:bg-tertiary hover:rounded-lg flex items-center transition-colors duration-200 cursor-pointer"
             >

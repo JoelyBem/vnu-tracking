@@ -1,32 +1,41 @@
 <template>
-  <div class="container mx-auto p-4">
-    <h1 class="text-2xl font-bold text-center mb-4">Congés Annuels</h1>
-    <table class="w-full text-left border-collapse">
-      <thead>
-        <tr class="bg-gray-200">
-          <th class="border p-2">Début</th>
-          <th class="border p-2">Fin</th>
-          <th class="border p-2">Congé restant</th>
-          <th class="border p-2">Statut</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="leave in leaves" :key="leave.id" class="border">
-          <td class="border p-2">{{ leave.start }}</td>
-          <td class="border p-2">{{ leave.end }}</td>
-          <td class="border p-2">{{ leave.remaining }}</td>
-          <td class="border p-2">
-            <span :class="{
-              'bg-green-500 text-white px-2 py-1 rounded': leave.status === 'Validée',
-              'bg-blue-500 text-white px-2 py-1 rounded': leave.status === 'En attente',
-              'bg-red-500 text-white px-2 py-1 rounded': leave.status === 'Refusée'
-            }">{{ leave.status }}</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <button class="mt-4 bg-teal-500 text-white px-4 py-2 rounded">Nouvelle Demande</button>
-  </div>
+  <h1 class="text-xl font-bold mb-6 border-b border-gray-600 pb-2">Congés Annuels</h1> 
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="border p-4 font-semibold text-gray-700">Début</th>
+              <th class="border p-4 font-semibold text-gray-700">Fin</th>
+              <th class="border p-4 font-semibold text-gray-700">Jours restants</th>
+              <th class="border p-4 font-semibold text-gray-700">Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="leave in leaves" :key="leave.id" class="border hover:bg-gray-50 transition-colors">
+              <td class="border p-4 text-gray-600">{{ leave.start }}</td>
+              <td class="border p-4 text-gray-600">{{ leave.end }}</td>
+              <td class="border p-4 text-gray-600">{{ leave.remaining }} jours</td>
+              <td class="border p-4">
+                <span :class="[
+                  leave.status === 'Validée' ? 'bg-green-500' : 
+                  leave.status === 'En attente' ? 'bg-blue-500' : 
+                  'bg-red-600',
+                  'text-white px-4 py-2 rounded-lg text-sm font-medium inline-block text-center w-32'
+                ]">{{ leave.status }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-end mt-6">
+      <router-link 
+        :to="{ name: 'demande' }" 
+        class="bg-blue-01 hover:bg-blue-800 text-white px-6 py-3 rounded-lg transition duration-200 shadow-md text-lg w-60 text-center">
+        Nouvelle Demande
+      </router-link>
+    </div>
+ 
 </template>
 
 <script>
@@ -45,4 +54,24 @@ export default {
 </script>
 
 <style scoped>
+/* Styles pour le tableau responsive */
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Animation douce pour les lignes du tableau */
+tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Style cohérent pour les badges de statut */
+span {
+  display: inline-block;
+  min-width: 120px;
+  text-align: center;
+}
 </style>
