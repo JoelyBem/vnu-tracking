@@ -17,7 +17,7 @@ import com.vnu.trak_in.builder.VoluntaryBuilder;
 import com.vnu.trak_in.exception.DomainException;
 import com.vnu.trak_in.leave.DayOff;
 import com.vnu.trak_in.leave.entity.LeaveType;
-import com.vnu.trak_in.leave.entity.RemainingDay;
+import com.vnu.trak_in.leave.entity.Day;
 import com.vnu.trak_in.leave.entity.RemainingLeave;
 import com.vnu.trak_in.leave.usecase.refreshMonthlyLeaves.Handler;
 import com.vnu.trak_in.user.entity.Manager;
@@ -58,7 +58,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withHostAgency(agency)
                 .withIdentificationNumber(identification).build();
         float init = 2F;
-        RemainingDay initialRemainingDays = new RemainingDay(init);
+        Day initialRemainingDays = new Day(init);
         voluntary1.addRemainingLeave(RemainingLeave.annual("ANNUAL", initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational("EDU", initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.certifiedSick("CSL", initialRemainingDays));
@@ -69,7 +69,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
 
-        RemainingDay expected = DayOff.ANNUAL_LEAVE_PER_MONTH.add(initialRemainingDays);
+        Day expected = DayOff.ANNUAL_LEAVE_PER_MONTH.add(initialRemainingDays);
         assertTrue(expected.equalsTo(v.getRemainingLeave(LeaveType.ANNUAL_LEAVE).getRemainingDays()));
     }
 
@@ -84,7 +84,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withHostAgency(agency)
                 .withEodDate(LocalDate.now().minusMonths(15))
                 .withIdentificationNumber(identification).build();
-        RemainingDay initialRemainingDays = new RemainingDay(2F);
+        Day initialRemainingDays = new Day(2F);
         voluntary1.addRemainingLeave(RemainingLeave.annual("ANNUAL", initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational("EDU", initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.certifiedSick("CSL", initialRemainingDays));
@@ -94,7 +94,7 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
 
         Voluntary v = this.voluntaryRepository.findByIdentificationNumber(identification).orElse(null);
         assertNotNull(v);
-        RemainingDay expected = new RemainingDay(0F);
+        Day expected = new Day(0F);
         assertTrue(expected.equalsTo(v.getRemainingLeave(LeaveType.EDUCATIONAL_LEAVE).getRemainingDays()));
     }
 
@@ -110,9 +110,9 @@ public class RefreshMonthlyLeaveTest extends AbstractIntegrationTestCase {
                 .withHostAgency(agency)
                 .withEodDate(LocalDate.now().minusMonths(13))
                 .withIdentificationNumber(identification).build();
-        RemainingDay initialRemainingDays = new RemainingDay(2F);
+        Day initialRemainingDays = new Day(2F);
         RemainingLeave sickLeave = RemainingLeave.certifiedSick("CSL", initialRemainingDays);
-        sickLeave.changeRemainingDays(new RemainingDay(15F));
+        sickLeave.changeRemainingDays(new Day(15F));
         voluntary1.addRemainingLeave(RemainingLeave.annual("ANL", initialRemainingDays));
         voluntary1.addRemainingLeave(RemainingLeave.educational("EDU", initialRemainingDays));
         voluntary1.addRemainingLeave(sickLeave);

@@ -3,6 +3,7 @@ package com.vnu.trak_in.config;
 import com.vnu.trak_in.security.AuthEntryPointJwt;
 import com.vnu.trak_in.security.AuthTokenFilter;
 import com.vnu.trak_in.security.JwtUtils;
+import com.vnu.trak_in.user.entity.Role;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -39,7 +40,9 @@ public class SecurityConfig {
                 .cors(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req -> req.requestMatchers("/api/login").permitAll())
                 .authorizeHttpRequests(req -> req.requestMatchers("/error").permitAll())
-                .authorizeHttpRequests(req -> req.anyRequest().authenticated())
+                .authorizeHttpRequests(req -> req.requestMatchers("/api/admin/**").hasAuthority(Role.ADMINISTRATOR.name))
+                .authorizeHttpRequests(req -> req.requestMatchers("/api/volunteer/**").hasAuthority(Role.VOLUNTARY.name))
+                .authorizeHttpRequests(req -> req.requestMatchers("/api/manager/**").hasAuthority(Role.MANAGER.name))
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(this.unauthorizedHandler))
                 .addFilterBefore(this.authTokenFilter(), UsernamePasswordAuthenticationFilter.class);
         return http.build();

@@ -1,8 +1,12 @@
 package com.vnu.trak_in.builder;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.vnu.trak_in.agency.model.Agency;
+import com.vnu.trak_in.leave.entity.RemainingLeave;
+import com.vnu.trak_in.leave.entity.Request;
 import com.vnu.trak_in.user.entity.ContractDetails;
 import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Sex;
@@ -17,6 +21,8 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
     private Agency hostAgency;
     private String placeOfHomeLeave;
     private Manager manager;
+    private final Set<RemainingLeave> remainingLeaves = new HashSet<>();
+    private final Set<Request> leaveRequests = new HashSet<>();
 
 
     public VoluntaryBuilder withRegionalUnit(String regionalUnit) {
@@ -59,10 +65,15 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
         return this;
     }
 
+    public VoluntaryBuilder withRemainingLeave(RemainingLeave r) {
+        this.remainingLeaves.add(r);
+        return this;
+    }
+
     @Override
     public Voluntary build() {
         Agency hostAgency = this.hostAgency != null ? this.hostAgency : AgencyBuilder.instance().build();
-        return new Voluntary(this.id != null ? this.id : this.faker.number().randomDigitNotZero(),
+        Voluntary v = new Voluntary(this.id != null ? this.id : this.faker.number().randomDigitNotZero(),
                 this.firstName != null ? this.firstName : this.faker.name().firstName(),
                 this.lastName != null ? this.lastName : this.faker.name().lastName(),
                 this.username != null ? this.username : this.faker.name().username(),
@@ -77,9 +88,28 @@ public class VoluntaryBuilder extends UserBuilder<VoluntaryBuilder, Voluntary> {
                         hostAgency,
                         placeOfHomeLeave != null ? placeOfHomeLeave : this.faker.address().city(),
                         this.manager != null ? this.manager : ManagerBuilder.instance().withHostAgency(hostAgency).build()));
+
+        if (!this.remainingLeaves.isEmpty()) {
+            for (RemainingLeave remainingLeave : this.remainingLeaves) {
+                v.addRemainingLeave(remainingLeave);
+            }
+        }
+
+        if (!this.leaveRequests.isEmpty()) {
+            for (Request request : this.leaveRequests) {
+                v.addLeaveRequest(request);
+            }
+        }
+
+        return v;
     }
 
     public static VoluntaryBuilder instance() {
         return new VoluntaryBuilder();
+    }
+
+    public VoluntaryBuilder withLeaveRequest(Request request) {
+        this.leaveRequests.add(request);
+        return this;
     }
 }

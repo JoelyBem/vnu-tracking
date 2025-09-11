@@ -25,10 +25,10 @@ public class RemainingLeave {
             @AttributeOverride(name = "intPart", column = @Column(name = "remaining_days_int_part")),
             @AttributeOverride(name = "decimalPart", column = @Column(name = "remaining_days_decimal_part"))
     })
-    private RemainingDay remainingDays;
+    private Day remainingDays;
 
 
-    private RemainingLeave(String id, LeaveType type, RemainingDay remainingDays) {
+    private RemainingLeave(String id, LeaveType type, Day remainingDays) {
         this.id = id;
         this.type = type;
         this.remainingDays = remainingDays;
@@ -37,11 +37,11 @@ public class RemainingLeave {
     public RemainingLeave() {
     }
 
-    public static RemainingLeave annual(String id, RemainingDay remainingDays) {
+    public static RemainingLeave annual(String id, Day remainingDays) {
         return new RemainingLeave(id, LeaveType.ANNUAL_LEAVE, remainingDays);
     }
 
-    public static RemainingLeave educational(String id, RemainingDay remainingDays) {
+    public static RemainingLeave educational(String id, Day remainingDays) {
         return new RemainingLeave(id, LeaveType.EDUCATIONAL_LEAVE, remainingDays);
     }
 
@@ -49,11 +49,11 @@ public class RemainingLeave {
         return new RemainingLeave(id, LeaveType.NON_CERTIFIED_SICK_LEAVE, DayOff.NON_CERTIFIED_SICK_LEAVES);
     }
 
-    public static RemainingLeave certifiedSick(String id, RemainingDay remainingDays) {
+    public static RemainingLeave certifiedSick(String id, Day remainingDays) {
         return new RemainingLeave(id, LeaveType.CERTIFIED_SICK_LEAVE, remainingDays);
     }
 
-    public RemainingDay getRemainingDays() {
+    public Day getRemainingDays() {
         return this.remainingDays;
     }
 
@@ -65,8 +65,12 @@ public class RemainingLeave {
         this.voluntary = voluntary;
     }
 
-    public void changeRemainingDays(RemainingDay remainingDays) {
+    public void changeRemainingDays(Day remainingDays) {
         Objects.requireNonNull(remainingDays);
         this.remainingDays = remainingDays;
+    }
+
+    public void substract(Day day) {
+        this.remainingDays.substract(day);
     }
 }

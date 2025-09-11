@@ -20,10 +20,6 @@ import com.vnu.trak_in.user.entity.Manager;
 import com.vnu.trak_in.user.entity.Voluntary;
 import com.vnu.trak_in.user.repository.ManagerRepository;
 import com.vnu.trak_in.user.repository.VoluntaryRepository;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class InitLeaveHandlerTest extends AbstractIntegrationTestCase {
     @Autowired

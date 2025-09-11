@@ -92,4 +92,8 @@ public class ContractDetails {
     public String getDutyStation() {
         return this.dutyStation;
     }
+
+    public Manager getManager() {
+        return this.manager;
+    }
 }

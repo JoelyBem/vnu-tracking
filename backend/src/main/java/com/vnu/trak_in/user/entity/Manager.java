@@ -4,6 +4,8 @@ import java.util.Objects;
 
 import com.vnu.trak_in.agency.model.Agency;
 
+import com.vnu.trak_in.exception.DomainException;
+import com.vnu.trak_in.leave.entity.Request;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -28,6 +30,4 @@ public class Manager extends User {
     public Agency getHostAgency() {
         return hostAgency;
     }
-
-   
 }

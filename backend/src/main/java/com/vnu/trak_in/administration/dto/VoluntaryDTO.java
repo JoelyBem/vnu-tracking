@@ -1,6 +1,5 @@
 package com.vnu.trak_in.administration.dto;
 
-import com.vnu.trak_in.user.entity.Sex;
 import com.vnu.trak_in.user.entity.Voluntary;
 
 public class VoluntaryDTO extends UserDTO {
