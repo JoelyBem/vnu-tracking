@@ -21,8 +21,12 @@
         <div>
           <label class="block text-gray-600 mb-1">Type de Congé</label>
           <select class="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-            <option>Congé annuel</option>
-            <option>Congé maladie</option>
+            <option>Congé annuel </option>
+            <option>Congé de maladie </option>
+            <option>Congé d'apprentissage </option>
+            <option>Congé de maternité </option>
+            <option>Congé parental </option>
+            <option>Congé familial </option>
             <option>Autre</option>
           </select>
         </div>
@@ -67,27 +71,24 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'LeaveRequest',
-  name: 'FileUpload',
-  data() {
-    return {
-      file: null
-    }
-  },
-  methods: {
-    handleDrop(e) {
-      const droppedFile = e.dataTransfer.files[0]
-      if (droppedFile) {
-        this.file = droppedFile
-        this.$refs.fileInput.files = e.dataTransfer.files // injection dans l'input
-      }
-    },
-    handleFileChange(e) {
-      this.file = e.target.files[0]
+<script setup>
+import { ref } from 'vue'
+
+const file = ref(null)
+const fileInput = ref(null)
+
+function handleDrop(e) {
+  const droppedFile = e.dataTransfer.files[0]
+  if (droppedFile) {
+    file.value = droppedFile
+    if (fileInput.value) {
+      fileInput.value.files = e.dataTransfer.files // injection dans l’input
     }
   }
+}
+
+function handleFileChange(e) {
+  file.value = e.target.files[0]
 }
 </script>
 

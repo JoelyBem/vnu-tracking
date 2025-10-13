@@ -108,85 +108,83 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      daysOfWeekShort: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
-      currentDate: new Date(2025, 7, 1), // Août 2025 (mois = 7 car 0 = janvier)
-      calendarDays: [],
-      weeksInMonth: []
-    }
-  },
-  computed: {
-    currentMonthName() {
-      return this.currentDate.toLocaleString('fr-FR', { month: 'long' }).toUpperCase()
-    },
-    currentYear() {
-      return this.currentDate.getFullYear()
-    }
-  },
-  mounted() {
-    this.buildCalendar()
-  },
-  methods: {
-    buildCalendar() {
-      const year = this.currentDate.getFullYear()
-      const month = this.currentDate.getMonth()
+<script setup>
+import { ref, computed, onMounted } from 'vue'
 
-      const firstDay = new Date(year, month, 1).getDay() // jour semaine
-      const totalDays = new Date(year, month + 1, 0).getDate()
-      const days = []
+const daysOfWeekShort = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+const currentDate = ref(new Date(2025, 7, 1)) // Août 2025
+const calendarDays = ref([])
+const weeksInMonth = ref([])
 
-      // Jours vides avt le 1er du mois
-      for (let i = 0; i < (firstDay === 0 ? 6 : firstDay - 1); i++) {
-        days.push({ dayNumber: '', isCurrentMonth: false })
-      }
+const currentMonthName = computed(() =>
+  currentDate.value.toLocaleString('fr-FR', { month: 'long' }).toUpperCase()
+)
 
-      for (let i = 1; i <= totalDays; i++) {
-        let status = 'present'
-        let holidayLabel = null
+const currentYear = computed(() => currentDate.value.getFullYear())
 
-        if (month === 5 && i === 26) { 
-          status = 'holiday'
-          holidayLabel = 'Indépendance'
-        }
-        if (month === 7 && (i === 3 || i === 10)) status = 'absent' 
-        if (month === 7 && i === 15) {
-          status = 'holiday'
-          holidayLabel = 'Assomption'
-        }
+function buildCalendar() {
+  const year = currentDate.value.getFullYear()
+  const month = currentDate.value.getMonth()
 
-        days.push({
-          dayNumber: i,
-          isCurrentMonth: true,
-          status,
-          holidayLabel
-        })
-      }
+  const firstDay = new Date(year, month, 1).getDay()
+  const totalDays = new Date(year, month + 1, 0).getDate()
+  const days = []
 
-      while (days.length % 7 !== 0) {
-        days.push({ dayNumber: '', isCurrentMonth: false })
-      }
-
-      this.calendarDays = days
-      this.weeksInMonth = this.chunk(days.filter(d => d.isCurrentMonth), 7)
-    },
-    previousMonth() {
-      this.currentDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() - 1, 1)
-      this.buildCalendar()
-    },
-    nextMonth() {
-      this.currentDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() + 1, 1)
-      this.buildCalendar()
-    },
-    chunk(array, size) {
-      const result = []
-      for (let i = 0; i < array.length; i += size) {
-        result.push(array.slice(i, i + size))
-      }
-      return result
-    }
+  // Jours vides avant le 1er du mois
+  for (let i = 0; i < (firstDay === 0 ? 6 : firstDay - 1); i++) {
+    days.push({ dayNumber: '', isCurrentMonth: false })
   }
+
+  // Jours du mois
+  for (let i = 1; i <= totalDays; i++) {
+    let status = 'present'
+    let holidayLabel = null
+
+    if (month === 5 && i === 26) { 
+      status = 'holiday'
+      holidayLabel = 'Indépendance'
+    }
+    if (month === 7 && (i === 3 || i === 10)) status = 'absent'
+    if (month === 7 && i === 15) {
+      status = 'holiday'
+      holidayLabel = 'Assomption'
+    }
+
+    days.push({
+      dayNumber: i,
+      isCurrentMonth: true,
+      status,
+      holidayLabel
+    })
+  }
+
+  while (days.length % 7 !== 0) {
+    days.push({ dayNumber: '', isCurrentMonth: false })
+  }
+
+  calendarDays.value = days
+  weeksInMonth.value = chunk(days.filter(d => d.isCurrentMonth), 7)
 }
+
+function previousMonth() {
+  currentDate.value = new Date(currentDate.value.getFullYear(), currentDate.value.getMonth() - 1, 1)
+  buildCalendar()
+}
+
+function nextMonth() {
+  currentDate.value = new Date(currentDate.value.getFullYear(), currentDate.value.getMonth() + 1, 1)
+  buildCalendar()
+}
+
+function chunk(array, size) {
+  const result = []
+  for (let i = 0; i < array.length; i += size) {
+    result.push(array.slice(i, i + size))
+  }
+  return result
+}
+
+onMounted(() => {
+  buildCalendar()
+})
 </script>
