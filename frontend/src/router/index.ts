@@ -2,10 +2,14 @@ import Login from '@/views/Login.vue';
 import {createWebHistory, createRouter} from 'vue-router';
 import Administrators from '@/views/users/Administrators.vue'
 import Voluntaires from '@/views/users/Voluntaires.vue'
+import Volunteer from '@/views/volunteer/PresenceRegister.vue'
+import Conge from '@/views/volunteer/Leave.vue';
+import Demande from '@/views/volunteer/LeaveRequest.vue';
 import Base from '@/layouts/Base.vue'
 import Managers from '@/views/users/Managers.vue'
 import {useUser} from '@/stores/user'
 import Agencies from '@/views/users/Agencies.vue'
+import UserPanel from '@/layouts/UserPanel.vue';
 
 const routes = [
     {
@@ -42,6 +46,30 @@ const routes = [
                 path: 'users/agencies',
                 name: 'agencies',
                 component: Agencies,
+            },
+        ]
+    },
+    {
+        path: '/volunteer/',
+        component: UserPanel,
+        meta: {
+            requiresAuth: true
+        },
+        children: [
+            {
+                path: 'users/leave',
+                name: 'conge',
+                component: Conge,
+            },
+            {
+                path: 'users/request',
+                name: 'demande',
+                component: Demande,
+            },
+            {
+                path: 'users/presence',
+                name: 'presence',
+                component: Volunteer,
             },
         ]
     },

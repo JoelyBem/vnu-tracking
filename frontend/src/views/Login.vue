@@ -8,13 +8,19 @@ import router from '@/router/index.js'
 
 const email = ref('')
 const password = ref('')
+const userType = ref('administrator') // Valeur par défaut
 const userStore = useUser()
 
 function login(e) {
   e.preventDefault()
   Api.authenticate(email.value, password.value).then((response) => {
     userStore.login(response.data.username, response.data.token)
-    router.push('/admin/users/administrators')
+    // Redirection en fonction du type d'utilisateur sélectionné
+    if (userType.value === 'administrator') {
+      router.push('/admin/users/administrators')
+    } else {
+      router.push('/volunteer/users/presence') 
+    }
   }).catch(() => {
     toast.error("Wrong e-mail or password.")
   })
@@ -40,6 +46,27 @@ function login(e) {
         <h1 class="mb-6">Log in</h1>
         <div class="flex flex-col h-fit justify-between">
           <form class="flex flex-col">
+            <div class="flex gap-4 mb-4">
+              <label class="flex items-center">
+                <input 
+                  type="radio" 
+                  class="mr-2" 
+                  value="administrator" 
+                  v-model="userType"
+                >
+                Administrator
+              </label>
+              <label class="flex items-center">
+                <input 
+                  type="radio" 
+                  class="mr-2" 
+                  value="volunteer" 
+                  v-model="userType"
+                >
+                Volunteer
+              </label>
+            </div>
+            
             <label for="email">E-mail</label>
             <input class="shadow-md mt-4 rounded-xs h-10" type="text" name="email" v-model="email" />
             <label class="mt-6" for="password">Password</label>
@@ -53,5 +80,8 @@ function login(e) {
 </template>
 
 <style scoped>
-
+/* Vous pouvez ajouter du style supplémentaire si nécessaire */
+input[type="radio"] {
+  accent-color: #4f46e5; /* Couleur personnalisée pour les radios */
+}
 </style>
