@@ -5,16 +5,23 @@ import {Api} from '@/api/admin.js'
 import {toast} from 'vue3-toastify'
 import {useUser} from '@/stores/user.js'
 import router from '@/router/index.js'
+import {Type} from '@/assets/js/AccountType.js'
 
 const email = ref('')
 const password = ref('')
 const userStore = useUser()
+const accountType = ref(null)
 
 function login(e) {
   e.preventDefault()
   Api.authenticate(email.value, password.value).then((response) => {
-    userStore.login(response.data.username, response.data.token)
-    router.push('/admin/users/administrators')
+    if (!Object.values(Type).includes(accountType.value)) {
+      return
+    }
+    userStore.login(response.data.username, response.data.token, accountType.value)
+    if (accountType.value === Type.ADMINISTRATOR) {
+      router.push('/admin/users/administrators')
+    }
   }).catch(() => {
     toast.error("Wrong e-mail or password.")
   })
@@ -44,6 +51,11 @@ function login(e) {
             <input class="shadow-md mt-4 rounded-xs h-10" type="text" name="email" v-model="email" />
             <label class="mt-6" for="password">Password</label>
             <input class="shadow-md mt-4 mb-6 rounded-xs h-10" type="password" name="password" v-model="password" />
+            <label class="mt-6" for="Account type">Account</label>
+            <select class="shadow-md mt-4 mb-6 rounded-xs h-10" v-model="accountType">
+              <option :value="Type.ADMINISTRATOR" selected>{{ Type.ADMINISTRATOR }}</option>
+              <option :value="Type.VOLUNTEER">{{ Type.VOLUNTEER }}</option>
+            </select>
             <button @click="login" class="bg-grey text-secondary rounded-[20px] h-12" type="submit"> Log in </button>
           </form>
         </div>

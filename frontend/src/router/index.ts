@@ -1,60 +1,63 @@
 import Login from '@/views/Login.vue';
 import {createWebHistory, createRouter} from 'vue-router';
-import Administrators from '@/views/users/Administrators.vue'
-import Voluntaires from '@/views/users/Voluntaires.vue'
 import Base from '@/layouts/Base.vue'
-import Managers from '@/views/users/Managers.vue'
 import {useUser} from '@/stores/user'
-import Agencies from '@/views/users/Agencies.vue'
+import {AdminRoutes} from './admin'
+import {Type} from '@/assets/js/AccountType'
+import AccessDenied from '@/views/AccessDenied.vue'
+import {VolunteerRoutes} from '@/router/volunteer'
 
 const routes = [
     {
         name: 'Login',
-        path: '/admin/login',
+        path: '/login',
         component: Login,
         meta: {
             requiresAuth: false,
         }
     },
     {
+        path: '/access-denied',
+        component: Base,
+        children: [
+            {
+                name: 'access-denied',
+                path: '',
+                component: AccessDenied,
+            },
+        ],
+    },
+    {
         path: '/admin/',
         component: Base,
         meta: {
-            requiresAuth: true
+            requiresAuth: true,
+            role: Type.ADMINISTRATOR,
         },
-        children: [
-            {
-                name: 'administrators',
-                path: 'users/administrators',
-                component: Administrators,
-            },
-            {
-                path: 'users/managers',
-                name: 'managers',
-                component: Managers,
-            },
-            {
-                path: 'users/voluntaires',
-                name: 'voluntaries',
-                component: Voluntaires,
-            },
-            {
-                path: 'users/agencies',
-                name: 'agencies',
-                component: Agencies,
-            },
-        ]
+        children: AdminRoutes
+    },
+    {
+        path: '/volunteer/',
+        component: Base,
+        meta: {
+            requiresAuth: true,
+            role: Type.VOLUNTEER,
+        },
+        children: VolunteerRoutes,
     },
 ];
 
 const router = createRouter({history: createWebHistory(), routes: routes});
 
-router.beforeEach((to, from, next) => {
-    const userStore = useUser()
-    if (to.name === 'Login' && userStore.isAuthenticated) next({ name: 'AdministratorList' })
+router.beforeEach((to, from) => {
+    const user = useUser()
+    if (to.meta.requiresAuth && !user.isAuthenticated) {
+        return { name: 'Login' }
+    }
 
-    if (to.meta.requiresAuth && !userStore.isAuthenticated) next({ name: 'Login' })
-    else next()
+    if (to.meta.requiresAuth && user.isAuthenticated && to.meta.role !== null && user.role !== to.meta.role) {
+        return { name: 'access-denied' }
+    }
 })
 
 export default router;
